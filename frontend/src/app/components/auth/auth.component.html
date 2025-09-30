@@ -1,0 +1,151 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1><span class="title-part">Qui</span> <span class="title-est">est</span><span class="title-part">-ce</span>
+        <span class="title-mark">?</span>
+      </h1>
+      <div class="auth-tabs">
+        <button [class.active]="isLoginMode"
+          (click)="isLoginMode = true; isSubmitted = false; errorMessage = ''; successMessage = ''">
+          Connexion
+        </button>
+        <button [class.active]="!isLoginMode"
+          (click)="isLoginMode = false; isSubmitted = false; errorMessage = ''; successMessage = ''">
+          Inscription
+        </button>
+      </div>
+    </div>
+
+    <div class="auth-body">
+      <!-- Messages d'erreur ou de succès -->
+      <div class="error-alert" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      <div class="success-alert" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <!-- Formulaire de connexion -->
+      <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="login-username">👤 Pseudo</label>
+          <input type="text" id="login-username" formControlName="username" autocomplete="username"
+            placeholder="Entrez votre pseudo"
+            [ngClass]="{ 'invalid-input': isSubmitted && loginControls['username'].errors }" />
+          <div *ngIf="isSubmitted && loginControls['username'].errors" class="error-feedback">
+            <div *ngIf="loginControls['username'].errors['required']" class="required-error">Le pseudo est requis</div>
+            <div *ngIf="loginControls['username'].errors['minlength']" class="error-message">
+              Le pseudo doit contenir au moins 3 caractères
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">🔒 Mot de passe</label>
+          <div class="password-input-container">
+            <input [type]="showPassword ? 'text' : 'password'" id="login-password" formControlName="password"
+              autocomplete="current-password" placeholder="Entrez votre mot de passe"
+              [ngClass]="{ 'invalid-input': isSubmitted && loginControls['password'].errors }" />
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              <i [class]="showPassword ? 'eye-open' : 'eye-closed'"></i>
+            </button>
+          </div>
+          <div *ngIf="isSubmitted && loginControls['password'].errors" class="error-feedback">
+            <div *ngIf="loginControls['password'].errors['required']" class="required-error">Le mot de passe est requis
+            </div>
+            <div *ngIf="loginControls['password'].errors['minlength']" class="error-message">
+              Le mot de passe doit contenir au moins 6 caractères
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-button" [disabled]="isLoading">
+          <span *ngIf="isLoading" class="spinner"></span>
+          Se connecter
+        </button>
+      </form>
+
+      <!-- Formulaire d'inscription -->
+      <form *ngIf="!isLoginMode" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="register-username">👤 Pseudo <span class="field-info">ne peut pas être modifié</span></label>
+          <input type="text" id="register-username" formControlName="username" autocomplete="username"
+            placeholder="Choisissez un pseudo unique"
+            [ngClass]="{ 'invalid-input': isSubmitted && registerControls['username'].errors }" />
+          <div *ngIf="isSubmitted && registerControls['username'].errors" class="error-feedback">
+            <div *ngIf="registerControls['username'].errors['required']" class="required-error">Le pseudo est requis
+            </div>
+            <div *ngIf="registerControls['username'].errors['minlength']" class="error-message">
+              Le pseudo doit contenir au moins 3 caractères
+            </div>
+            <div *ngIf="registerControls['username'].errors['maxlength']" class="error-message">
+              Le pseudo ne doit pas dépasser 20 caractères
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">🔒 Mot de passe</label>
+          <div class="password-input-container">
+            <input [type]="showPassword ? 'text' : 'password'" id="register-password" formControlName="password"
+              autocomplete="new-password" placeholder="Choisissez un mot de passe sécurisé"
+              [ngClass]="{ 'invalid-input': isSubmitted && registerControls['password'].errors }" />
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              <i [class]="showPassword ? 'eye-open' : 'eye-closed'"></i>
+            </button>
+          </div>
+          <div *ngIf="isSubmitted && registerControls['password'].errors" class="error-feedback">
+            <div *ngIf="registerControls['password'].errors['required']" class="required-error">Le mot de passe est
+              requis</div>
+            <div *ngIf="registerControls['password'].errors['minlength']" class="error-message">
+              Le mot de passe doit contenir au moins 6 caractères
+            </div>
+            <div *ngIf="registerControls['password'].errors['maxlength']" class="error-message">
+              Le mot de passe ne doit pas dépasser 40 caractères
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-age">🎂 Âge <span class="field-optional">pas obligatoire</span></label>
+          <input type="number" id="register-age" formControlName="age" min="7" max="120" placeholder="Entrez votre âge"
+            [ngClass]="{ 'invalid-input': isSubmitted && registerControls['age'].errors }" />
+          <div *ngIf="isSubmitted && registerControls['age'].errors" class="error-feedback">
+            <div *ngIf="registerControls['age'].errors['min']" class="error-message">
+              L'âge minimum est de 7 ans
+            </div>
+            <div *ngIf="registerControls['age'].errors['max']" class="error-message">
+              L'âge maximum est de 120 ans
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-gender">👥 Genre <span class="field-optional">pas obligatoire</span></label>
+          <select id="register-gender" formControlName="gender">
+            <option value="">Préfère ne pas répondre</option>
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <button type="submit" class="auth-button" [disabled]="isLoading">
+          <span *ngIf="isLoading" class="spinner"></span>
+          S'inscrire
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="auth-info-box">
+    <div class="game-title"><span class="title-part">Qui</span> <span class="title-est">est</span><span
+        class="title-part">-ce</span> <span class="title-mark">?</span></div>
+    <p>Le jeu "Qui est-ce ?" en ligne où tu dois <span class="highlight-blue">deviner</span>
+      le personnage de ton <span class="highlight-yellow">adversaire</span> en posant des <span
+        class="highlight-green">questions</span>.</p>
+    <div class="auth-decoration"></div>
+
+    <button class="rules-button" (click)="showRules()">Voir les règles du jeu</button>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+﻿services:
+  # Service PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: DWA_postgres
+    environment:
+      - POSTGRES_DB=devwebavance_project
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # Service Backend (Spring Boot)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.backend
+    container_name: DWA_backend
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/devwebavance_project
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_JPA_SHOW_SQL=true
+      - SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.PostgreSQLDialect
+      - SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL=true
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_ADDRESS=0.0.0.0
+    env_file:
+      - .env.docker
+    networks:
+      - app-network
+    volumes:
+      - uploads_data:/data/uploads
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    command: ["java", "-jar", "app.jar", "--spring.profiles.active=prod"]
+  
+  # Service Frontend (Angular + Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: DWA_frontend
+    networks:
+      - app-network
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+# Volumes for storing data
+volumes:
+  uploads_data:
+    driver: local
+  postgres_data:
+    driver: local

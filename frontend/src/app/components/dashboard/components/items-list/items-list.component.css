@@ -1,0 +1,840 @@
+/* SECTION DES ÉLÉMENTS */
+.items-section {
+  background-color: #F2F0E6;
+  padding: 25px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  min-height: 150px;
+  border: 3px solid black;
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.8);
+  position: relative;
+  transform: rotate(0.7deg);
+}
+
+.items-section::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 25px;
+  height: 25px;
+  background-color: #FFD100;
+  border: 2px solid black;
+  z-index: -1;
+}
+
+.items-section::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 30px;
+  width: 35px;
+  height: 35px;
+  background-color: #FF2266;
+  border: 2px solid black;
+  z-index: -1;
+  transform: rotate(15deg);
+}
+
+.items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #000;
+  cursor: pointer;
+}
+
+.items-header h6 {
+  margin-bottom: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #111111;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+  background-color: transparent;
+  padding: 5px 0;
+  border: none;
+  box-shadow: none;
+}
+
+.online-count {
+  color: #FFFFFF;
+  font-weight: 700;
+  background-color: #00E676;
+  padding: 5px 12px;
+  border: 2px solid black;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  font-size: 0.9em;
+  transform: rotate(2deg);
+  margin-left: 10px;
+  display: inline-block;
+}
+
+/* BOUTON DE RAFRAÎCHISSEMENT */
+.refresh-button {
+  background-color: #FFD100;
+  border: 2px solid black;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.7);
+  transform: rotate(-3deg);
+  transition: all 0.2s ease;
+  color: #111111;
+}
+
+.refresh-button svg {
+  transition: transform 0.3s ease;
+  width: 20px;
+  height: 20px;
+}
+
+.refresh-button:hover {
+  background-color: #FFAA00;
+  transform: rotate(3deg) scale(1.1);
+  box-shadow: 4px 7px 0px rgba(0, 0, 0, 0.7);
+}
+
+.refresh-button:active {
+  transform: translateY(3px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+}
+
+.refresh-button.rotating svg {
+  animation: rotate 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* LISTE D'ÉLÉMENTS */
+.items-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.items-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  background-color: #FFFFFF;
+  border: 2px solid black;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.6);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.items-list li:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.items-list li:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.items-list li:hover {
+  transform: translateY(-5px) rotate(-0.5deg);
+  box-shadow: 6px 11px 0px rgba(0, 0, 0, 0.7);
+}
+
+.items-list li:nth-child(even):hover {
+  transform: translateY(-5px) rotate(0.5deg);
+}
+
+.item-list-item {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.items-list li:active {
+  transform: translateY(3px);
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* ÉLÉMENTS EN LIGNE ET HORS LIGNE */
+.items-list li.item-active {
+  border-left: 8px solid #00E676;
+}
+
+.items-list li.item-inactive {
+  border-left: 8px solid #BBBBBB;
+}
+
+/* STATUTS DES PARTIES */
+.items-list li.game-waiting,
+.items-list li.game-in-progress,
+.items-list li.game-finished {
+  display: flex;
+  align-items: stretch;
+  border-radius: 0;
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border-width: 2px;
+}
+
+.items-list li.game-waiting:hover,
+.items-list li.game-in-progress:hover,
+.items-list li.game-finished:hover {
+  transform: translateY(-7px) rotate(-0.5deg);
+  box-shadow: 6px 12px 0px rgba(0, 0, 0, 0.7);
+}
+
+.items-list li.game-in-progress:nth-child(even):hover {
+  transform: translateY(-7px) rotate(0.5deg);
+}
+
+.items-list li.game-waiting .item-info-container,
+.items-list li.game-in-progress .item-info-container,
+.items-list li.game-finished .item-info-container {
+  flex: 1;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.items-list li.game-waiting .item-status-container,
+.items-list li.game-in-progress .item-status-container,
+.items-list li.game-finished .item-status-container {
+  min-width: 150px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-left: 2px solid black;
+  position: relative;
+}
+
+/* Ajout d'icônes pour les statuts */
+.items-list li.game-waiting .item-status-container::before,
+.items-list li.game-in-progress .item-status-container::before,
+.items-list li.game-finished .item-status-container::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  border: 2px solid black;
+  opacity: 0.9;
+}
+
+.items-list li.game-waiting .item-status-container::before {
+  background-color: #0066FF;
+}
+
+.items-list li.game-in-progress .item-status-container::before {
+  background-color: #FFD100;
+}
+
+.items-list li.game-finished .item-status-container::before {
+  background-color: #FF2266;
+}
+
+/* Style spécifique pour le nom du jeu */
+.items-list li.game-waiting .item-name,
+.items-list li.game-in-progress .item-name,
+.items-list li.game-finished .item-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  display: inline-block;
+  position: relative;
+}
+
+.items-list li.game-waiting .item-name::after,
+.items-list li.game-in-progress .item-name::after,
+.items-list li.game-finished .item-name::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+}
+
+.items-list li.game-waiting .item-name::after {
+  background-color: #0066FF;
+}
+
+.items-list li.game-in-progress .item-name::after {
+  background-color: #FFD100;
+}
+
+.items-list li.game-finished .item-name::after {
+  background-color: #FF2266;
+}
+
+/* Information sur la grille */
+.game-grid-info {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: #555;
+  transform: rotate(-0.5deg);
+}
+
+/* Information sur la configuration (rounds, tours) */
+.game-config-info {
+  display: inline-block;
+  margin-top: 5px;
+  margin-left: 5px;
+  padding: 3px 8px;
+  background-color: #0066FF;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  transform: rotate(0deg);
+}
+
+/* Statuts plus attractifs */
+.status-waiting,
+.status-in-progress,
+.status-finished {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+  transform: rotate(-1deg);
+}
+
+.status-waiting::before,
+.status-in-progress::before,
+.status-finished::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-waiting {
+  background-color: #0066FF;
+  color: white;
+}
+
+.status-waiting::before {
+  background-color: white;
+  box-shadow: 0 0 5px #0066FF;
+}
+
+.status-in-progress {
+  background-color: #FFD100;
+  color: black;
+}
+
+.status-in-progress::before {
+  background-color: black;
+  box-shadow: 0 0 5px #000;
+}
+
+.status-finished {
+  background-color: #FF2266;
+  color: white;
+}
+
+.status-finished::before {
+  background-color: white;
+  box-shadow: 0 0 5px #FF2266;
+}
+
+/* Information sur le créateur */
+.game-creator {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #444;
+  transform: rotate(1deg);
+  display: inline-block;
+}
+
+/* Date de création */
+.game-date {
+  font-size: 0.8rem;
+  color: #777;
+  transform: rotate(-1deg);
+  display: inline-block;
+}
+
+/* Badge partie privée */
+.game-private {
+  margin-top: 8px;
+  background-color: #9C27B0;
+  color: white;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transform: rotate(2deg);
+  display: inline-block;
+}
+
+/* ÉLÉMENT ACTUEL */
+.items-list li.current-item {
+  background-color: rgba(0, 102, 255, 0.15);
+  border-color: #0066FF;
+  border-width: 2px;
+  box-shadow: 5px 5px 0px rgba(0, 102, 255, 0.4);
+}
+
+.item-info-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.item-status-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 120px;
+}
+
+.item-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #111111;
+  margin-right: 8px;
+}
+
+.current-indicator {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: #0066FF;
+  padding: 3px 8px;
+  border: 1px solid black;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  transform: rotate(-3deg);
+}
+
+/* STATUTS */
+.item-status {
+  padding: 6px 12px;
+  font-weight: 700;
+  min-width: 100px;
+  text-align: center;
+  border: 1px solid black;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  transform: rotate(-1deg);
+}
+
+.status-active {
+  background-color: #00E676;
+  color: #FFFFFF;
+}
+
+.status-inactive {
+  background-color: #BBBBBB;
+  color: #111111;
+}
+
+/* INFORMATIONS COMPLÉMENTAIRES */
+.connection-duration,
+.last-active,
+.never-connected {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  color: #111111;
+  font-weight: bold;
+  padding: 3px 8px;
+  border: 1px solid black;
+  transform: rotate(1deg);
+}
+
+.connection-duration {
+  background-color: rgba(0, 230, 118, 0.2);
+}
+
+.last-active,
+.never-connected {
+  background-color: rgba(187, 187, 187, 0.2);
+}
+
+/* ANIMATIONS */
+@keyframes bounce {
+
+  from,
+  to {
+    transform: scale(1, 1);
+  }
+
+  25% {
+    transform: scale(0.9, 1.1);
+  }
+
+  50% {
+    transform: scale(1.1, 0.9);
+  }
+
+  75% {
+    transform: scale(0.95, 1.05);
+  }
+}
+
+.no-items {
+  text-align: center;
+  padding: 20px;
+  background-color: #FFFBEB;
+  border: 2px solid #FFD100;
+  color: #E6A700;
+  font-weight: bold;
+  transform: rotate(-1deg);
+  margin-top: 20px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.error-message {
+  background-color: #FFF0F0;
+  color: #FF2266;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid #FF2266;
+  box-shadow: 4px 4px 0px rgba(255, 51, 102, 0.3);
+  font-weight: bold;
+  transform: rotate(-0.5deg);
+}
+
+.warning-message {
+  background-color: #FFFBEB;
+  color: #E6A700;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid #FFD100;
+  box-shadow: 4px 4px 0px rgba(255, 190, 11, 0.3);
+  font-weight: bold;
+  transform: rotate(0.5deg);
+}
+
+.decoration-dot {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background-color: #00E676;
+  border-radius: 50%;
+  border: 2px solid black;
+  top: -15px;
+  left: 50px;
+  z-index: -1;
+}
+
+.decoration-square {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: #0066FF;
+  border: 2px solid black;
+  transform: rotate(20deg);
+  top: -20px;
+  right: 80px;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TOGGLE ICÔNE DE COLLAPSE */
+.collapse-toggle {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-icon {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  margin-right: 8px;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+.toggle-icon.collapsed {
+  transform: rotate(45deg);
+}
+
+/* ÉTAT COLLAPSED */
+.collapsed .items-list,
+.collapsed .pagination-container,
+.collapsed .no-items {
+  display: none;
+}
+
+/* BARRE DE RECHERCHE */
+.search-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 2px solid black;
+  font-size: 1rem;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  background-color: white;
+  border-radius: 0;
+  transform: rotate(-0.3deg);
+}
+
+.search-input:focus {
+  outline: none;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px) rotate(-0.3deg);
+}
+
+.clear-search {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: all 0.2s ease;
+}
+
+.clear-search:hover {
+  color: #FF2266;
+}
+
+.list-controls {
+  display: flex;
+  margin-left: 15px;
+  gap: 10px;
+}
+
+.per-page-selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.per-page-selector label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.per-page-selector select {
+  padding: 8px 10px;
+  border: 2px solid black;
+  background-color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 1em;
+  padding-right: 30px;
+  transform: rotate(1deg);
+}
+
+.per-page-selector select:focus {
+  outline: none;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pagination {
+  display: flex;
+  gap: 5px;
+}
+
+.pagination-button {
+  padding: 8px 12px;
+  background-color: white;
+  border: 1px solid black;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #f5f5f5;
+  transform: translateY(-2px);
+  box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.3);
+}
+
+.pagination-button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.3);
+}
+
+.pagination-button.active {
+  background-color: #0066FF;
+  color: white;
+  transform: rotate(-2deg);
+}
+
+.pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .list-controls {
+    margin-left: 0;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
+
+  .pagination-button {
+    padding: 6px 10px;
+    min-width: 35px;
+  }
+
+  .pagination-button.page-number:not(.active) {
+    display: none;
+  }
+
+  .pagination-button.page-number.active {
+    display: flex;
+  }
+
+  .items-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item-status-container {
+    margin-top: 10px;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .status-active,
+  .status-inactive,
+  .status-waiting,
+  .status-in-progress,
+  .status-finished {
+    width: 100%;
+    text-align: center;
+  }
+
+  .items-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .refresh-button {
+    align-self: flex-end;
+  }
+}
+
+/* Style pour le bouton de rejoindre partie */
+.join-button {
+  margin-top: 10px;
+  background-color: #00AAFF;
+  color: white;
+  border: 2px solid black;
+  padding: 8px 12px;
+  font-weight: bold;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  display: block;
+  width: 100%;
+}
+
+.join-button:hover {
+  background-color: #0077CC;
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0px rgba(0, 0, 0, 0.6);
+}
+
+.join-button:active {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.6);
+}
+
+.items-list li .join-button {
+  z-index: 10;
+  position: relative;
+}

@@ -1,0 +1,347 @@
+.rules-page {
+  min-height: 100vh;
+  background-color: #F7F5EB;
+  padding: 40px 20px;
+}
+
+.rules-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.rules-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.rules-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 3rem;
+  font-weight: 900;
+  color: #111111;
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transform: rotate(1deg);
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}
+
+.rules-header h1 .title-part {
+  display: inline-block;
+  position: relative;
+  transform: translateY(-2px);
+}
+
+.rules-header h1 .title-est {
+  display: inline-block;
+  position: relative;
+  color: #FFD100;
+  text-shadow: 3px 3px 0 #000;
+  transform: translateY(2px) rotate(-2deg);
+}
+
+.rules-header h1 .title-mark {
+  display: inline-block;
+  position: relative;
+  color: #00E676;
+  font-size: 3.2rem;
+  transform: translateY(0) rotate(8deg);
+  text-shadow: 3px 3px 0 #000;
+  margin-left: 2px;
+}
+
+.rules-header h1::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #00E676;
+  border-radius: 50%;
+  border: 2px solid black;
+  top: 10px;
+  right: -15px;
+}
+
+.header-subtitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #FF2266;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  background-color: white;
+  display: inline-block;
+  padding: 5px 20px;
+  border: 3px solid black;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.6);
+  transform: rotate(-1deg);
+}
+
+.rules-content {
+  background-color: #FFFFFF;
+  border: 3px solid black;
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.7);
+  padding: 30px;
+  position: relative;
+}
+
+.rules-content::before,
+.rules-content::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+
+.rules-content::before {
+  width: 40px;
+  height: 40px;
+  background-color: #FFD100;
+  border: 3px solid black;
+  top: -15px;
+  left: 40px;
+  transform: rotate(15deg);
+}
+
+.rules-content::after {
+  width: 30px;
+  height: 30px;
+  background-color: #FF2266;
+  border: 3px solid black;
+  border-radius: 50%;
+  bottom: -10px;
+  right: 60px;
+}
+
+.rules-footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.back-button {
+  padding: 12px 30px;
+  background-color: #0066FF;
+  color: white;
+  border: 3px solid black;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.7);
+  transform: rotate(-1deg);
+  transition: all 0.2s ease;
+}
+
+.back-button:hover {
+  transform: translateY(-3px) rotate(1deg);
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.8);
+}
+
+.back-button:active {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+}
+
+/* Styles pour le contenu des règles du jeu */
+.game-rules-container {
+  background-color: #F2F0E6;
+  padding: 30px;
+  margin: 20px 0;
+  border: 3px solid black;
+  box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.8);
+  position: relative;
+  transform: rotate(-0.5deg);
+}
+
+.game-rules-container .rules-header {
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.game-rules-container .rules-header h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #111111;
+  text-transform: uppercase;
+  padding-bottom: 15px;
+  border-bottom: 4px solid #FF2266;
+  display: inline-block;
+  transform: rotate(-1deg);
+}
+
+.decoration-dot {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background-color: #00E676;
+  border-radius: 50%;
+  border: 3px solid black;
+  top: -15px;
+  right: 50px;
+  z-index: 1;
+}
+
+.decoration-square {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: #0066FF;
+  border: 3px solid black;
+  transform: rotate(20deg);
+  top: -20px;
+  left: 280px;
+  z-index: 1;
+}
+
+.rules-section {
+  margin-bottom: 25px;
+  padding: 20px;
+  background-color: white;
+  border: 2px solid black;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.rules-section:nth-child(odd) {
+  transform: rotate(0.5deg);
+}
+
+.rules-section:nth-child(even) {
+  transform: rotate(-0.5deg);
+}
+
+.rules-section h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: #111111;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #FFD100;
+  display: inline-block;
+}
+
+.rules-section p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.rules-section ol,
+.rules-section ul {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.rules-section li {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.rules-section ol li::marker {
+  color: #FF2266;
+  font-weight: bold;
+}
+
+.rules-section ul li {
+  list-style-type: none;
+  padding-left: 25px;
+}
+
+.rules-section ul li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #0066FF;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.game-rules-container .rules-footer {
+  margin-top: 30px;
+  padding: 15px;
+  background-color: #FFFBEB;
+  border: 2px solid #FFD100;
+  color: #111111;
+  font-weight: bold;
+  text-align: center;
+  transform: rotate(0.5deg);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .rules-header h1 {
+    font-size: 2rem;
+    transform: none;
+  }
+
+  .rules-header h1 .title-est {
+    transform: translateY(0) rotate(0);
+  }
+
+  .rules-header h1 .title-mark {
+    font-size: 2.2rem;
+    transform: rotate(5deg);
+  }
+
+  .header-subtitle {
+    font-size: 1.2rem;
+    transform: none;
+  }
+
+  .rules-content {
+    padding: 20px 15px;
+  }
+
+  .rules-content::before,
+  .rules-content::after {
+    display: none;
+  }
+
+  .back-button {
+    transform: none;
+  }
+
+  .back-button:hover {
+    transform: translateY(-3px);
+  }
+
+  .game-rules-container {
+    padding: 20px;
+    transform: none;
+  }
+
+  .game-rules-container .rules-header h2 {
+    font-size: 1.5rem;
+    transform: none;
+  }
+
+  .rules-section {
+    padding: 15px;
+    transform: none !important;
+  }
+
+  .rules-section h3 {
+    font-size: 1.2rem;
+  }
+
+  .rules-section p,
+  .rules-section li {
+    font-size: 1rem;
+  }
+
+  .decoration-dot,
+  .decoration-square {
+    display: none;
+  }
+
+  .game-rules-container .rules-footer {
+    transform: none;
+    font-size: 1rem;
+  }
+}

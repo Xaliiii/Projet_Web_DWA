@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@ng-icons/core": "^31.3.0",
+    "@ng-icons/heroicons": "^31.3.0"
+  }
+}

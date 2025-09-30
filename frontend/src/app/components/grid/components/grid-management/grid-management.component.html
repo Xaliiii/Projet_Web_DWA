@@ -1,0 +1,267 @@
+<div class="grid-management-container">
+  <div class="dashboard-row">
+    <div class="dashboard-main">
+      <div class="card">
+        <div class="card-header">
+          <h2>GESTIONNAIRE DE GRILLES</h2>
+          <div class="header-buttons">
+            <button class="icon-button home-button" (click)="goToDashboard()" title="Retour au tableau de bord">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </button>
+            <button class="icon-button back-button" (click)="goBack()"
+              title="Retour au tableau de bord ou au formulaire de création de partie">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3">
+                <path d="M19 12H5"></path>
+                <path d="M12 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Chargement -->
+          <div *ngIf="isLoading" class="loading-container">
+            <div class="spinner"></div>
+            <p class="loading-text">Chargement des grilles...</p>
+          </div>
+
+          <!-- Message d'erreur -->
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Contenu principal -->
+          <div *ngIf="!isLoading && !errorMessage" class="grid-manager-content">
+            <div class="grid-tabs">
+              <div class="grid-tab" [ngClass]="{'active': !showCreateGridForm}" (click)="showCreateGridForm = false">
+                Toutes les grilles
+              </div>
+              <button class="grid-tab" [ngClass]="{'active': showCreateGridForm}"
+                (click)="showCreateGridForm ? (showCreateGridForm = false) : openGridManager()">
+                {{ showCreateGridForm ? 'Annuler' : 'Créer une nouvelle grille' }}
+              </button>
+            </div>
+
+            <!-- Formulaire de création de grille - visible uniquement si showCreateGridForm est vrai -->
+            <div *ngIf="showCreateGridForm" class="create-new-grid">
+              <h3>{{ isEditMode ? 'Modifier la grille' : 'Créer une nouvelle grille personnalisée' }}</h3>
+
+              <div class="grid-form">
+                <div class="grid-form-group">
+                  <label for="gridName">Nom de la grille</label>
+                  <input type="text" id="gridName" #gridNameInput placeholder="Entrez un nom pour votre grille">
+                </div>
+                <div class="grid-form-group">
+                  <label for="gridDesc">Description</label>
+                  <input type="text" id="gridDesc" #gridDescInput placeholder="Décrivez votre grille">
+                </div>
+                <div class="grid-form-group">
+                  <label for="gridSize">Nombre de personnages (12-30)</label>
+                  <div class="number-input-container">
+                    <input type="number" id="gridSize" #gridSizeInput value="24" (input)="onGridSizeInputChange($event)"
+                      (change)="onGridSizeInputChange($event)" (keydown.enter)="onGridSizeInputChange($event)"
+                      (blur)="onGridSizeInputChange($event)" placeholder="Entre 12 et 30">
+                    <div class="number-controls">
+                      <button type="button" class="number-control up" [disabled]="+gridSizeInput.value >= 30"
+                        (click)="adjustGridSize(+gridSizeInput.value + 1)">+</button>
+                      <button type="button" class="number-control down" [disabled]="+gridSizeInput.value <= 12"
+                        (click)="adjustGridSize(+gridSizeInput.value - 1)">-</button>
+                    </div>
+                  </div>
+                  <span class="form-hint">Minimum: 12 personnages</span>
+                  <span class="form-hint">Maximum: 30 personnages</span>
+                </div>
+                <div class="grid-form-group grid-form-check">
+                  <input type="checkbox" id="gridImmutable" #gridImmutableInput>
+                  <label for="gridImmutable">Grille immuable (ne peut pas être modifiée après création)</label>
+                  <span class="form-hint">Une grille immuable aura toujours les mêmes personnages à chaque partie</span>
+                </div>
+              </div>
+
+              <div class="grid-builder">
+                <!-- Bibliothèque d'images avec filtrage par catégorie -->
+                <div class="image-library">
+                  <div class="image-library-header" [class.hidden-when-upload]="showImageUpload">
+                    <div class="image-library-title">IMAGES DISPONIBLES</div>
+                    <div class="category-filter">
+                      <span>Filtrer:</span>
+                      <select (change)="filterImagesByCategory($any($event.target).value)" class="filter-select"
+                        [value]="selectedCategory">
+                        <option value="all">Toutes</option>
+                        <ng-container *ngFor="let category of imageCategories">
+                          <option *ngIf="category !== 'all'" [value]="category"
+                            [selected]="selectedCategory === category">
+                            {{category === 'personnalisées' ? 'Personnalisées' : (category | titlecase)}}
+                          </option>
+                        </ng-container>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Bouton de basculement entre upload et galerie -->
+                  <div class="toggle-container">
+                    <button class="upload-toggle-btn" (click)="toggleImageUpload()">
+                      {{ showImageUpload ? 'VOIR LES IMAGES DISPONIBLES' : 'AJOUTER UNE IMAGE PERSONNALISÉE' }}
+                    </button>
+                  </div>
+
+                  <!-- Formulaire d'upload d'images -->
+                  <div *ngIf="showImageUpload" class="image-upload-container">
+                    <app-image-upload [defaultCategory]="selectedCategory" (imageUploaded)="onImageUploaded($event)"
+                      (categoryAdded)="onCategoryAdded($event)">
+                    </app-image-upload>
+                  </div>
+
+                  <!-- Galerie d'images - visible uniquement quand le formulaire est caché -->
+                  <div *ngIf="!showImageUpload" class="image-gallery">
+                    <div *ngFor="let image of getFilteredImages()" class="gallery-image-container"
+                      [attr.data-category]="image.category" [class.selected]="isImageSelected(image.path)">
+                      <img [src]="image.path" class="gallery-image" draggable="true"
+                        (dragstart)="onImageDragStart($event, image.path)" [alt]="image.name"
+                        (error)="imagePathService.handleImageError($event, image.category)"
+                        (click)="toggleImageSelection(image.path, $event)">
+                      <span class="image-category">{{ image.category }}</span>
+                    </div>
+                    <div *ngIf="getFilteredImages().length === 0" class="no-images-message">
+                      Aucune image disponible pour cette catégorie
+                    </div>
+                  </div>
+
+                  <!-- Contrôles de sélection - visibles uniquement quand le formulaire est caché -->
+                  <div class="selection-controls" *ngIf="!showImageUpload && selectedImages.length > 0">
+                    <div class="selection-info">{{ selectedImages.length }} image(s) sélectionnée(s)</div>
+                    <div class="selection-actions">
+                      <button (click)="placeSelectedImages()" class="btn-place-selected">Placer la sélection</button>
+                      <button (click)="clearImageSelection()" class="btn-clear-selection">Annuler la sélection</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Zone de création de la grille -->
+                <div class="grid-canvas">
+                  <div class="grid-canvas-header">
+                    <div class="grid-canvas-title">VOTRE GRILLE PERSONNALISÉE</div>
+                    <div class="grid-canvas-controls">
+                      <button (click)="initCustomGridSlots(undefined, true)">Réinitialiser</button>
+                    </div>
+                  </div>
+                  <div class="grid-drop-area">
+                    <div *ngFor="let slot of customGridSlots; let i = index" class="grid-drop-slot"
+                      [class.filled]="slot.imagePath" [id]="'grid-slot-' + i" (drop)="onImageDrop($event, slot.id)"
+                      (dragover)="onDragOver($event, slot.id)" (dragleave)="onDragLeave($event)">
+                      <img *ngIf="slot.imagePath" [src]="slot.imagePath" alt="Image placée">
+                      <div *ngIf="slot.imagePath" class="remove-image" (click)="removeImageFromSlot(i)">×
+                      </div>
+                      <span *ngIf="!slot.imagePath"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-actions">
+                <button class="btn btn-primary" (click)="saveCustomGrid(gridNameInput.value, gridDescInput.value)">
+                  Enregistrer la grille
+                </button>
+              </div>
+            </div>
+
+            <!-- Liste des grilles disponibles - visible uniquement si showCreateGridForm est faux -->
+            <div *ngIf="!showCreateGridForm" class="available-grids">
+              <div class="grid-management-layout">
+                <div class="grids-list-panel">
+                  <div class="grids-container">
+                    <div class="grid-item" *ngFor="let grid of filteredGrids"
+                      [ngClass]="{'selected': selectedGrid && selectedGrid.id === grid.id}" (click)="selectGrid(grid)">
+                      <div class="grid-info">
+                        <h3>{{ grid.name }}</h3>
+                        <p>{{ grid.description || 'Aucune description' }}</p>
+                        <div class="grid-meta">
+                          <span class="grid-type">{{ grid.isCustom ? 'Personnalisée' : 'Prédéfinie' }}</span>
+                          <span class="grid-size">{{ grid.numElements || grid.images?.length || 24 }} personnages</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panneau de prévisualisation de la grille à droite -->
+                <div class="grid-preview-panel">
+                  <div *ngIf="!selectedGrid" class="no-selection-message">
+                    <p>Sélectionnez une grille pour voir ses détails.</p>
+                  </div>
+
+                  <div *ngIf="selectedGrid" class="grid-display-container">
+                    <!-- En-tête avec le titre et le bouton de modification -->
+                    <div class="grid-theme-header">
+                      <div class="header-content">
+                        <h3>{{ selectedGrid.name }}</h3>
+                      </div>
+                      <p>{{ selectedGrid.description || 'Aucune description' }}</p>
+                      <div class="grid-meta-info">
+                        <div class="meta-badge" [class.custom-badge]="selectedGrid.isCustom">
+                          {{ selectedGrid.isCustom ? 'PERSONNALISÉE' : 'PRÉDÉFINIE' }}
+                        </div>
+                        <div class="meta-badge size-badge">
+                          {{ selectedGrid.numElements || (selectedGrid.images ? selectedGrid.images.length : 0) || 24 }}
+                          PERSONNAGES
+                        </div>
+                        <div class="meta-badge" [class.locked-badge]="selectedGrid.isImmutable">
+                          {{ selectedGrid.isImmutable ? 'VERROUILLÉE' : 'MODIFIABLE' }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Affichage de la grille -->
+                    <div class="grid-preview">
+                      <div class="grid-preview-actions">
+                        <button *ngIf="!selectedGrid.isImmutable" class="modify-grid-btn"
+                          (click)="editGrid(selectedGrid)">
+                          MODIFIER LA GRILLE
+                        </button>
+                      </div>
+                      <div class="grid-preview-images"
+                        [ngClass]="editorService.getSizeClass((selectedGrid.images ? selectedGrid.images.length : 0) || 24)">
+                        <div *ngFor="let image of selectedGrid.images || []; let i = index"
+                          class="preview-image-container">
+                          <div class="image-position">{{ i + 1 }}</div>
+                          <div class="image-wrapper">
+                            <img [src]="image.imageUrl"
+                              [alt]="(image.name ? image.name.replace('_', ' ') : '') || 'Image ' + (i + 1)"
+                              (click)="openImageModal(image)"
+                              (error)="imagePathService.handleImageError($event, image.category || selectedGrid.category)">
+                          </div>
+                          <div class="image-name">{{ (image.name ? image.name.replace('_', ' ') : '') || 'Image ' + (i +
+                            1) }}</div>
+                          <div class="zoom-image">🔍</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal pour le zoom -->
+<div class="image-modal" *ngIf="selectedImage" (click)="closeImageModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ (selectedImage.name ? selectedImage.name.replace('_', ' ') : '') || 'Image sans nom' }}</h3>
+      <button class="close-button" (click)="closeImageModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <img [src]="selectedImage.imageUrl"
+        [alt]="(selectedImage.name ? selectedImage.name.replace('_', ' ') : '') || 'Image sans nom'"
+        (error)="imagePathService.handleImageError($event, selectedImage.category || selectedGrid?.category)">
+    </div>
+  </div>
+</div>

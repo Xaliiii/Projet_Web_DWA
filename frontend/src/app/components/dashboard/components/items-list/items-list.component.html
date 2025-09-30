@@ -1,0 +1,151 @@
+<div class="items-section">
+  <div class="decoration-dot"></div>
+  <div class="decoration-square"></div>
+  <div class="items-header" (click)="toggleList()">
+    <h6>
+      <span class="collapse-toggle">
+        <i [class]="isListCollapsed ? 'toggle-icon collapsed' : 'toggle-icon'"></i>
+        {{ title }} ({{ totalCount }})
+        <ng-container *ngIf="onlineCount !== undefined && itemType === 'user'">
+          - <span class="online-count">{{ onlineCount }} {{ onlineText }}</span>
+        </ng-container>
+      </span>
+    </h6>
+    <button class="refresh-button" [class.rotating]="refreshIconRotating" (click)="refreshItemsManually($event)"
+      title="Rafraîchir la liste">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path
+          d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z" />
+        <path fill-rule="evenodd"
+          d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="search-container" *ngIf="!isListCollapsed">
+    <div class="search-wrapper">
+      <input type="text" class="search-input" [(ngModel)]="searchTerm" [placeholder]="searchPlaceholder"
+        (input)="currentPage = 1">
+      <button *ngIf="searchTerm" class="clear-search" (click)="clearSearch()">×</button>
+    </div>
+
+    <div class="list-controls">
+      <div class="per-page-selector">
+        <label for="items-per-page">Afficher:</label>
+        <select id="items-per-page" [(ngModel)]="itemsPerPage" (change)="currentPage = 1">
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+          <option [value]="20">20</option>
+          <option [value]="50">50</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- Liste des éléments -->
+  <div [class.collapsed]="isListCollapsed">
+    <ul class="items-list" *ngIf="filteredItems.length > 0">
+      <!-- Liste des utilisateurs -->
+      <ng-container *ngIf="itemType === 'user'">
+        <li *ngFor="let item of paginatedItems; let i = index" [class.current-item]="isCurrentItem(item)"
+          [class.item-active]="isItemActive(item)" [class.item-inactive]="!isItemActive(item)"
+          [routerLink]="getItemRoute(item)" class="item-list-item">
+          <div class="item-info-container">
+            <span class="item-name">{{ item.username }}</span>
+            <span class="current-indicator" *ngIf="isCurrentItem(item)">(vous)</span>
+          </div>
+          <div class="item-status-container">
+            <span class="item-status" [class.status-active]="isItemActive(item)"
+              [class.status-inactive]="!isItemActive(item)">
+              {{ isItemActive(item) ? 'En ligne' : 'Hors ligne' }}
+            </span>
+            <small *ngIf="isItemActive(item) && item.connectionDuration" class="connection-duration">
+              {{ item.connectionDuration }}
+            </small>
+            <small *ngIf="!isItemActive(item) && item.lastActiveTimestamp" class="last-active">
+              {{ item.lastActiveTimestamp }}
+            </small>
+            <small *ngIf="!isItemActive(item) && !item.lastActiveTimestamp" class="never-connected">
+              Jamais connecté
+            </small>
+          </div>
+        </li>
+      </ng-container>
+
+      <!-- Liste des parties -->
+      <ng-container *ngIf="itemType === 'game'">
+        <li *ngFor="let item of paginatedItems; let i = index" [class.current-item]="isCurrentItem(item)"
+          [class.game-waiting]="item.status === 'WAITING'" [class.game-in-progress]="item.status === 'IN_PROGRESS'"
+          [class.game-finished]="item.status === 'FINISHED'" [routerLink]="getItemRoute(item)" class="item-list-item">
+          <div class="item-info-container">
+            <span class="item-name">{{ item.name }}</span>
+            <span class="game-grid-info">Grille: {{ item.gridName }}</span>
+            <span class="game-config-info">{{ item.numRounds }} rounds • {{ item.numTurns }} tours</span>
+          </div>
+          <div class="item-status-container">
+            <span class="item-status" [class.status-waiting]="item.status === 'WAITING'"
+              [class.status-in-progress]="item.status === 'IN_PROGRESS'"
+              [class.status-finished]="item.status === 'FINISHED'">
+              {{ item.status === 'WAITING' ? 'En attente' :
+              item.status === 'IN_PROGRESS' ? 'En cours' : 'Terminée' }}
+            </span>
+            <small class="game-creator">
+              Par: {{ item.creatorUsername }}
+            </small>
+            <small class="game-date" *ngIf="item.creationDate">
+              {{ formatDate(item.creationDate) }}
+            </small>
+            <small class="game-date" *ngIf="!item.creationDate">
+              Date inconnue
+            </small>
+            <small *ngIf="item.isPrivate" class="game-private">
+              Partie privée
+            </small>
+            <!-- Bouton Rejoindre pour les parties en attente -->
+            <button *ngIf="item.status === 'WAITING'" 
+                    class="join-button" 
+                    (click)="joinGame(item, $event)">
+              Rejoindre la partie
+            </button>
+          </div>
+        </li>
+      </ng-container>
+    </ul>
+
+    <!-- Pagination -->
+    <div class="pagination-container" *ngIf="filteredItems.length > itemsPerPage && !isListCollapsed">
+      <div class="pagination">
+        <button [disabled]="currentPage === 1" (click)="goToPage(1)" class="pagination-button">«</button>
+        <button [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)" class="pagination-button">‹</button>
+
+        <button *ngFor="let page of pages" [class.active]="currentPage === page" (click)="goToPage(page)"
+          class="pagination-button page-number">
+          {{ page }}
+        </button>
+
+        <button [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)"
+          class="pagination-button">›</button>
+        <button [disabled]="currentPage === totalPages" (click)="goToPage(totalPages)"
+          class="pagination-button">»</button>
+      </div>
+      <div class="pagination-info">
+        Page {{ currentPage }} sur {{ totalPages }} ({{ filteredItems.length }} éléments)
+      </div>
+    </div>
+
+    <!-- Message si aucun élément ne correspond à la recherche -->
+    <div *ngIf="filteredItems.length === 0 && searchTerm" class="no-items">
+      Aucun élément ne correspond à "{{ searchTerm }}"
+    </div>
+
+    <!-- Message si aucun élément -->
+    <div *ngIf="!loading && items.length === 0" class="no-items">
+      {{ emptyMessage }}
+    </div>
+  </div>
+</div>

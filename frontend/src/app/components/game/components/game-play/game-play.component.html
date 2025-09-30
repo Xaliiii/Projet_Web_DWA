@@ -1,0 +1,230 @@
+<div class="game-play-container">
+  <div class="game-header">
+    <h2>Partie #{{ gameId }}</h2>
+    <div class="game-params" *ngIf="gameDetails">
+      <div class="param-item">
+        <span class="param-label">Manches:</span>
+        <span class="param-value">{{ gameDetails.numRounds }}</span>
+      </div>
+      <div class="param-item">
+        <span class="param-label">Manche actuelle:</span>
+        <span class="param-value">{{ currentRound }}/{{ gameDetails.numRounds }}</span>
+      </div>
+      <div class="param-item">
+        <span class="param-label">Tours max:</span>
+        <span class="param-value">{{ gameDetails.numTurns }}</span>
+      </div>
+      <div class="param-item">
+        <span class="param-label">Grille:</span>
+        <span class="param-value">{{ gameDetails.gridName }}</span>
+      </div>
+    </div>
+    <div class="quit-button-container">
+      <button class="btn-quit" (click)="initiateQuit()" [disabled]="isQuitting">
+        <span *ngIf="!isQuitting">Abandonner la partie</span>
+        <span *ngIf="isQuitting">
+          Abandon dans {{ quitCountdown }}s
+          <button class="btn-cancel-quit" (click)="cancelQuit($event)">Annuler</button>
+        </span>
+      </button>
+      <div class="quit-info" *ngIf="isGameStarted && !isQuitting">
+        Abandonner déclare votre adversaire vainqueur
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmation de déconnexion -->
+  <div class="quit-modal" *ngIf="showQuitModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ABANDONNER LA PARTIE ?</h3>
+      </div>
+      <p *ngIf="isGameStarted">En abandonnant, <strong>{{ opponentUsername }}</strong> sera déclaré vainqueur par
+        forfait.</p>
+      <p *ngIf="!isGameStarted">Votre adversaire sera notifié et la partie sera terminée.</p>
+      <p>Vous devez attendre {{ quitCountdown }} secondes avant de pouvoir quitter.</p>
+      <div class="modal-actions">
+        <button class="btn-confirm-quit" [disabled]="quitCountdown > 0" (click)="confirmQuit()">
+          {{ quitCountdown > 0 ? 'Patienter ' + quitCountdown + 's...' : 'Confirmer l\'abandon' }}
+        </button>
+        <button class="btn-cancel" (click)="cancelQuit()">ANNULER</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-status" *ngIf="!isGameReady">
+    <div class="status-message">
+      <p
+        [ngClass]="{'waiting-message': !isOpponentReady && !isPlayerReady, 'ready-message': isOpponentReady && isPlayerReady}">
+        <span *ngIf="!isOpponentReady && !isPlayerReady">En attente que les deux joueurs choisissent leur
+          personnage...</span>
+        <span *ngIf="isOpponentReady && isPlayerReady">Les deux joueurs sont prêts ! La partie va commencer...</span>
+        <span *ngIf="!isOpponentReady && isPlayerReady">En attente que votre adversaire choisisse son
+          personnage...</span>
+        <span *ngIf="isOpponentReady && !isPlayerReady">Votre adversaire est prêt ! À vous de choisir votre
+          personnage...</span>
+      </p>
+
+      <div class="player-ready-status">
+        <!-- Statut du joueur courant -->
+        <div class="player-status"
+          [ngClass]="{'ready': isPlayerReady, 'has-selected': playerCharacter && !isPlayerReady}">
+          <span class="player-name">Vous ({{ currentUser }})</span>
+          <span class="status-indicator">
+            <ng-container *ngIf="!playerCharacter">
+              <span class="status-text">Choisissez un personnage</span>
+            </ng-container>
+            <ng-container *ngIf="playerCharacter && !isPlayerReady">
+              <span class="status-text">Personnage sélectionné</span>
+              <span class="status-action">Cliquez sur "Je suis prêt"</span>
+            </ng-container>
+            <ng-container *ngIf="isPlayerReady">
+              <span class="status-text">✓ Prêt</span>
+            </ng-container>
+          </span>
+        </div>
+
+        <!-- Statut de l'adversaire -->
+        <div class="player-status" [ngClass]="{'ready': isOpponentReady, 'has-opponent': opponentUsername}">
+          <span class="player-name">{{ opponentUsername || 'En attente d\'un adversaire...' }}</span>
+          <span class="status-indicator">
+            <ng-container *ngIf="!opponentUsername">
+              <span class="status-text">Pas encore connecté</span>
+            </ng-container>
+            <ng-container *ngIf="opponentUsername && !isOpponentReady">
+              <span class="status-text">En train de choisir...</span>
+            </ng-container>
+            <ng-container *ngIf="isOpponentReady">
+              <span class="status-text">✓ Prêt</span>
+            </ng-container>
+          </span>
+        </div>
+      </div>
+
+      <button class="btn-ready" [disabled]="!playerCharacter || isPlayerReady" (click)="setReady()"
+        [ngClass]="{'ready': isPlayerReady}">
+        {{ isPlayerReady ? 'Prêt !' : 'Je suis prêt' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="game-start-message" *ngIf="isGameReady">
+    <div class="start-announcement">
+      <h3>LA PARTIE COMMENCE !</h3>
+      <div class="turn-indicator">
+        <ng-container *ngIf="isCurrentPlayerTurn">
+          C'EST À VOUS DE COMMENCER !
+        </ng-container>
+        <ng-container *ngIf="!isCurrentPlayerTurn">
+          C'EST À {{ opponentUsername | uppercase }} DE COMMENCER !
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-content-wrapper">
+    <div class="game-grid-section">
+      <app-game-grid [grid]="gameDetails?.grid" [isDisabled]="!isGameReady ? false : !isPlayerReady"
+        [isGameStarted]="isGameStarted" [isGuessingMode]="isGuessingMode"
+        (characterSelected)="onCharacterSelected($event)" (characterGuessed)="submitGuess($event)">
+      </app-game-grid>
+    </div>
+
+    <div class="chat-section">
+      <h3>CHAT</h3>
+      <div class="chat-messages" #chatMessages>
+        <div *ngIf="messages.length === 0" class="no-messages">
+          Aucun message pour le moment
+        </div>
+        <div *ngFor="let msg of messages" class="message" [ngClass]="
+          (msg.type === 'question') ? 'question' : 
+          (msg.type === 'answer' && msg.answer !== 'no') ? 'answer' : 
+          (msg.type === 'answer' && msg.answer === 'no') ? 'answer no' : 
+          (msg.type === 'system') ? 'system' : 
+          (msg.type === 'guess') ? 'guess' : 
+          (msg.type === 'guess_response') ? 'guess-response' : 
+          (msg.user === currentUser) ? 'user' : 'opponent'
+        ">
+          <span class="msg-sender">{{ msg.user }}</span>
+          <span class="msg-content">{{ msg.text }}</span>
+          <span class="msg-time">{{ msg.timestamp | date:'HH:mm' }}</span>
+        </div>
+      </div>
+
+      <!-- Indicateur de tour -->
+      <div *ngIf="isGameStarted" class="turn-indicator" [class.your-turn]="isCurrentPlayerTurn && !isWaitingForOpponent"
+        [class.opponent-turn]="isWaitingForOpponent">
+        <span *ngIf="isCurrentPlayerTurn && !isWaitingForOpponent" style="text-align: center; width: 100%;">
+          C'EST À VOUS DE COMMENCER !
+        </span>
+        <span *ngIf="isWaitingForOpponent" style="text-align: center; width: 100%;">
+          EN ATTENTE DE {{ opponentUsername | uppercase }}...
+        </span>
+        <span *ngIf="!isCurrentPlayerTurn && !isWaitingForOpponent" style="text-align: center; width: 100%;">
+          TOUR DE {{ opponentUsername | uppercase }}
+        </span>
+      </div>
+
+      <!-- Boutons de réponse Oui/Non pour les questions -->
+      <div *ngIf="showAnswerButtons" class="chat-actions answer-buttons">
+        <button class="chat-btn btn-answer yes" (click)="sendAnswer('yes')">Oui</button>
+        <button class="chat-btn btn-answer no" (click)="sendAnswer('no')">Non</button>
+      </div>
+
+      <!-- Boutons Passer/Deviner après avoir reçu une réponse -->
+      <div *ngIf="showGuessButtons" class="chat-actions guess-buttons">
+        <button class="chat-btn btn-pass" (click)="passTurn()">Passer</button>
+        <button class="chat-btn btn-guess" (click)="startGuessing()">Deviner</button>
+      </div>
+
+      <!-- Message pour le mode devinette -->
+      <div *ngIf="isGuessingMode" class="guessing-mode-message">
+        <p>Sélectionnez un personnage sur la grille pour faire une devinette</p>
+      </div>
+
+      <div class="chat-input-container">
+        <textarea class="chat-textarea" [(ngModel)]="newMessage" placeholder="{{ showAnswerButtons ? 'Vous pouvez discuter, mais pas poser de question (/question)' : 
+                      isWaitingForOpponent ? 'Vous pouvez discuter, mais pas poser de question...' : 
+                      isOpponentAnswering ? 'En attente de la réponse de votre adversaire...' : 
+                      isCurrentPlayerTurn ? 'Votre message... (utilisez /question pour poser une question)' : 
+                      'Vous pouvez discuter, mais pas poser de question...' }}" (keyup.enter)="sendMessage()"
+          [disabled]="!isConnected() || !isGameReady || isGuessingMode"></textarea>
+        <span class="character-count" [ngClass]="{'warning': newMessage.length > 80 }">{{ newMessage.length
+          }}/100</span>
+        <div class="chat-actions">
+          <button class="chat-btn btn-send-msg" (click)="sendMessage()"
+            [disabled]="!isConnected() || !isGameReady || isGuessingMode">
+            Envoyer
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="!isConnected()" class="connection-status error">
+        Connexion au chat perdue. Tentative de reconnexion...
+      </div>
+    </div>
+  </div>
+
+  <!-- Animation de victoire -->
+  <div class="victory-overlay" *ngIf="showVictoryAnimation">
+    <div class="victory-content">
+      <h2>VICTOIRE !</h2>
+      <p>Félicitations ! Vous avez remporté la partie contre <strong>{{ opponentUsername }}</strong> !</p>
+      <button class="btn-restart-game" (click)="returnToLobby()">
+        Retour au lobby
+      </button>
+    </div>
+  </div>
+
+  <!-- Animation de défaite -->
+  <div class="defeat-overlay" *ngIf="showDefeatAnimation">
+    <div class="defeat-content">
+      <h2>DÉFAITE</h2>
+      <p>Vous avez perdu cette partie contre <strong>{{ opponentUsername }}</strong>. Meilleure chance la prochaine fois
+        !</p>
+      <button class="btn-restart-game" (click)="returnToLobby()">
+        Retour au lobby
+      </button>
+    </div>
+  </div>
+</div>

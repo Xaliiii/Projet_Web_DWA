@@ -1,0 +1,1310 @@
+body {
+  background-color: #F2F0E6;
+  /* Couleur de fond principale */
+  background-image:
+    radial-gradient(circle, #FFD100 2px, transparent 2px),
+    /* Points jaunes */
+    radial-gradient(circle, #FF2266 4px, transparent 4px),
+    /* Points roses */
+    radial-gradient(circle, #0066FF 3px, transparent 3px);
+  /* Points bleus */
+  background-size: 100px 100px, 80px 80px, 60px 60px;
+  /* Tailles des motifs */
+  background-position: 0 0, 30px 30px, 60px 60px;
+  /* Décalage des motifs */
+  overflow-x: hidden;
+  /* Évite le défilement horizontal */
+}
+
+/**
+ * Conteneur principal de la page d'authentification
+ * Inclut l'animation d'entrée rebondissante
+ */
+.auth-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 0 15px;
+  font-family: 'Arial', sans-serif;
+  animation: bounceIn 1s ease-out;
+  /* Animation d'entrée */
+  position: relative;
+  /* Pour positionner les éléments absolus à l'intérieur */
+}
+
+/**
+ * Animation d'entrée avec rebond pour le conteneur
+ * Simule une chute avec rebond pour un effet dynamique
+ */
+@keyframes bounceIn {
+  0% {
+    transform: translateY(-300px) scale(0.8);
+    /* Début en haut et plus petit */
+    opacity: 0;
+  }
+
+  40% {
+    transform: translateY(20px) scale(1.05);
+    /* Rebond en bas avec légère expansion */
+    opacity: 1;
+  }
+
+  60% {
+    transform: translateY(-10px) scale(0.98);
+    /* Rebond vers le haut */
+  }
+
+  80% {
+    transform: translateY(5px) scale(1.01);
+    /* Petit rebond final */
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    /* Position finale stable */
+  }
+}
+
+
+/**
+ * Carte principale contenant le formulaire
+ * Design néo-brutaliste avec rebond à l'entrée
+ */
+.auth-card {
+  background-color: #F2F0E6;
+  /* Couleur de fond claire */
+  border: 3px solid black;
+  /* Bordure épaisse noire */
+  border-radius: 0;
+  /* Angles droits */
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.8);
+  /* Ombre décalée prononcée */
+  position: relative;
+  transform: rotate(-0.5deg);
+  /* Légèrement penché */
+  overflow: visible;
+  animation: cardBounce 0.6s ease-out 0.2s both;
+  /* Rebond avec délai */
+}
+
+/**
+ * Animation de rebond pour la carte
+ * Entre par le bas avec un léger rebond
+ */
+@keyframes cardBounce {
+  0% {
+    transform: translateY(50px) rotate(-0.5deg);
+    /* Commence plus bas */
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(-15px) rotate(-0.5deg);
+    /* Rebond vers le haut */
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(5px) rotate(-0.5deg);
+    /* Petit rebond vers le bas */
+  }
+
+  100% {
+    transform: translateY(0) rotate(-0.5deg);
+    /* Position finale */
+  }
+}
+
+/**
+ * Éléments décoratifs autour de la carte
+ * Cercles et carrés colorés pour accentuer le style néo-brutaliste
+ */
+.auth-card::before,
+.auth-card::after {
+  content: '';
+  position: absolute;
+  border: 3px solid black;
+  z-index: -1;
+  /* En dessous de la carte */
+}
+
+/**
+ * Cercle rose en haut à droite
+ * Élément décoratif néo-brutaliste
+ */
+.auth-card::before {
+  content: '';
+  width: 50px;
+  height: 50px;
+  background-color: #FF2266;
+  /* Rose vif */
+  border-radius: 50%;
+  /* Forme circulaire */
+  top: -20px;
+  right: 30px;
+  transform: rotate(10deg);
+}
+
+/**
+ * Carré jaune en bas à gauche
+ * Élément décoratif néo-brutaliste
+ */
+.auth-card::after {
+  content: '';
+  width: 40px;
+  height: 40px;
+  background-color: #FFD100;
+  /* Jaune vif */
+  bottom: -15px;
+  left: 50px;
+  transform: rotate(-15deg);
+}
+
+/**
+ * En-tête de la carte contenant le titre et les onglets
+ * Fond rose avec bordure noire
+ */
+.auth-header {
+  padding: 25px 20px;
+  text-align: center;
+  background-color: #FF2266;
+  /* Fond rose */
+  color: #FFFFFF;
+  border-bottom: 3px solid black;
+}
+
+/**
+ * Titre principal "Qui est-ce?"
+ * Style funky avec effet 3D et police d'impact
+ */
+.auth-header h1 {
+  margin: 0 0 20px 0;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  /* Ombre portée pour effet 3D */
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  /* Espacement des lettres */
+  transform: rotate(1deg);
+  /* Légèrement incliné */
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}
+
+/**
+ * Parties du titre "Qui" et "-ce"
+ * Style blanc standard
+ */
+.auth-header h1 .title-part {
+  display: inline-block;
+  position: relative;
+  transform: translateY(-2px);
+  /* Légèrement décalé vers le haut */
+}
+
+/**
+ * Partie du titre "est"
+ * Stylisée en jaune avec rotation inverse
+ */
+.auth-header h1 .title-est {
+  display: inline-block;
+  position: relative;
+  color: #FFD100;
+  /* Jaune vif */
+  text-shadow: 3px 3px 0 #000;
+  /* Ombre plus prononcée */
+  transform: translateY(2px) rotate(-2deg);
+  /* Décalé vers le bas et rotaté */
+}
+
+/**
+ * Partie du titre "?"
+ * Stylisée en vert avec taille plus grande
+ */
+.auth-header h1 .title-mark {
+  display: inline-block;
+  position: relative;
+  color: #00E676;
+  /* Vert vif */
+  font-size: 3.2rem;
+  /* Plus grand que le reste */
+  transform: translateY(0) rotate(8deg);
+  /* Rotation plus marquée */
+  text-shadow: 3px 3px 0 #000;
+  margin-left: 2px;
+}
+
+/**
+ * Point vert décoratif après le titre
+ * Petit cercle pour accentuer le style BD
+ */
+.auth-header h1::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #00E676;
+  border-radius: 50%;
+  border: 2px solid black;
+  top: 10px;
+  right: -15px;
+}
+
+/**
+ * Conteneur des onglets de navigation
+ * Connexion vs Inscription
+ */
+.auth-tabs {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+/**
+ * Style commun pour les boutons d'onglets
+ * Aspect néo-brutaliste avec bordures et ombres
+ */
+.auth-tabs button {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.2);
+  /* Fond semi-transparent */
+  border: 2px solid black;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  /* Transition fluide */
+  color: #FFFFFF;
+  margin: 0 5px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+/**
+ * Rotation pour le premier onglet (Connexion)
+ * Légèrement incliné vers la gauche
+ */
+.auth-tabs button:first-child {
+  transform: rotate(-1deg);
+}
+
+/**
+ * Rotation pour le deuxième onglet (Inscription)
+ * Légèrement incliné vers la droite
+ */
+.auth-tabs button:last-child {
+  transform: rotate(1deg);
+}
+
+/**
+ * Style pour l'onglet actif/sélectionné
+ * Fond bleu, surélevé avec animation de pulsation
+ */
+.auth-tabs button.active {
+  background-color: #0066FF;
+  /* Fond bleu */
+  transform: translateY(-5px);
+  /* Surélevé */
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 1;
+  /* Au-dessus des autres */
+  transition: all 0.3s;
+  animation: tabPulse 2s infinite;
+  /* Animation continue */
+}
+
+/**
+ * Animation de pulsation pour l'onglet actif
+ * Fait varier l'ombre et la position verticale
+ */
+@keyframes tabPulse {
+  0% {
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  50% {
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+    transform: translateY(-6px);
+    /* Monte légèrement */
+  }
+
+  100% {
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+  }
+}
+
+/**
+ * Effet au survol des onglets
+ * Légère élévation et changement de couleur
+ */
+.auth-tabs button:hover {
+  transform: translateY(-3px) rotate(1deg);
+  background-color: rgba(0, 102, 255, 0.7);
+  /* Bleuté */
+}
+
+/**
+ * Corps du formulaire
+ * Espacement intérieur
+ */
+.auth-body {
+  padding: 30px;
+}
+
+/**
+ * Conteneur pour chaque groupe de champs de formulaire
+ * Ajoute espacement et positionnement relatif pour les éléments internes
+ */
+.form-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+/**
+ * Étiquettes des champs de formulaire
+ * Style en gras et majuscules pour l'aspect néo-brutaliste
+ */
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #111111;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  /* Majuscules */
+}
+
+/**
+ * Style commun pour les champs de saisie texte et les listes déroulantes
+ * Bordures épaisses, angles droits et ombres caractéristiques du style néo-brutaliste
+ */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  background-color: white;
+  border: 3px solid black;
+  /* Bordure épaisse */
+  border-radius: 0;
+  /* Angles droits */
+  box-sizing: border-box;
+  font-size: 1rem;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+  /* Ombre décalée */
+  transition: all 0.2s;
+  cursor: text;
+  /* Curseur texte par défaut */
+}
+
+/**
+ * Style spécifique pour les listes déroulantes
+ * Ajoute une flèche personnalisée et modifie le curseur
+ */
+.form-group select {
+  cursor: pointer;
+  /* Curseur main pour les sélecteurs */
+  appearance: none;
+  /* Supprime l'apparence native */
+  /* Ajoute une flèche personnalisée avec SVG */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 1em;
+}
+
+/**
+ * Style spécifique pour les champs numériques
+ * Force le curseur texte (corrige les problèmes sur certains navigateurs)
+ */
+.form-group input[type="number"] {
+  cursor: text;
+}
+
+/**
+ * Style spécifique pour les champs de mot de passe et texte
+ * Force le curseur texte (assure la cohérence sur tous les navigateurs)
+ */
+.form-group input[type="password"],
+.form-group input[type="text"] {
+  cursor: text;
+}
+
+/**
+ * Style des champs au focus (quand ils sont sélectionnés)
+ * Animation de pulsation, élévation et changement de couleur
+ */
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  /* Supprime le contour par défaut */
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  /* Ombre plus prononcée */
+  transform: translateY(-3px);
+  /* Élévation */
+  transition: all 0.2s;
+  animation: pulse 1.5s infinite;
+  /* Animation de pulsation continue */
+  z-index: 2;
+  /* S'assure qu'il reste au-dessus */
+  position: relative;
+  border-color: #0066FF;
+  /* Bordure bleue */
+}
+
+/**
+ * Animation de pulsation pour les éléments au focus
+ * Fait varier l'ombre et la position pour un effet dynamique
+ */
+@keyframes pulse {
+  0% {
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  50% {
+    box-shadow: 8px 8px 0 rgba(0, 102, 255, 0.6);
+    /* Ombre bleue plus grande */
+    transform: translateY(-4px);
+    /* Monte légèrement */
+  }
+
+  100% {
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  }
+}
+
+/**
+ * Style pour les champs invalides (erreurs de validation)
+ * Bordure rouge, fond légèrement rosé et animation de secousse
+ */
+.invalid-input {
+  border-color: #FF2266 !important;
+  /* Rouge vif */
+  background-color: rgba(255, 34, 102, 0.05) !important;
+  /* Fond rosé */
+  animation: shake 0.5s ease-in-out !important;
+  /* Animation de secousse */
+  transition: border-color 0.3s, background-color 0.3s !important;
+  box-shadow: 5px 5px 0 rgba(255, 34, 102, 0.3) !important;
+  /* Ombre rouge */
+}
+
+/**
+ * Style au focus pour les champs invalides
+ * Animation de pulsation rouge
+ */
+.invalid-input:focus {
+  border-color: #FF2266 !important;
+  /* Garde la bordure rouge */
+  box-shadow: 6px 6px 0 rgba(255, 34, 102, 0.5) !important;
+  /* Ombre rouge */
+  animation: pulseError 1.5s infinite !important;
+  /* Animation spécifique */
+}
+
+/**
+ * Animation de pulsation pour les champs invalides au focus
+ * Similaire à pulse mais avec des couleurs rouges
+ */
+@keyframes pulseError {
+  0% {
+    box-shadow: 6px 6px 0 rgba(255, 34, 102, 0.4);
+  }
+
+  50% {
+    box-shadow: 8px 8px 0 rgba(255, 34, 102, 0.6);
+    transform: translateY(-4px);
+  }
+
+  100% {
+    box-shadow: 6px 6px 0 rgba(255, 34, 102, 0.4);
+  }
+}
+
+/**
+ * Conteneur des messages d'erreur de validation
+ * Barre rouge à gauche et fond légèrement rosé
+ */
+.error-feedback {
+  color: #FF0000;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  font-weight: bold;
+  border-left: 3px solid #FF0000;
+  /* Barre rouge à gauche */
+  background-color: rgba(255, 0, 0, 0.05);
+  padding: 5px 10px;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(255, 0, 0, 0.2);
+}
+
+/**
+ * Style pour les messages d'erreur individuels
+ * Animation de secousse pour attirer l'attention
+ */
+.form-group .error-message {
+  color: #FF0000;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-weight: bold;
+  animation: shake 0.5s ease-in-out;
+  /* Secousse pour les erreurs */
+}
+
+/**
+ * Style pour les erreurs de champs requis
+ * Mise en évidence spécifique
+ */
+.required-error {
+  color: #FF0000;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: block;
+  margin-top: 5px;
+}
+
+/**
+ * Styles pour les textes d'information
+ * Petites étiquettes avec fond coloré et légère rotation
+ */
+.info-text,
+.field-info,
+.field-optional {
+  color: #111111;
+  font-size: 0.9rem;
+  font-weight: normal;
+  display: inline-block;
+  padding: 2px 6px;
+  margin-left: 8px;
+  border: 1px solid black;
+  transform: rotate(1deg);
+  /* Légère rotation */
+}
+
+/**
+ * Fond jaune pour les notes d'information générales
+ */
+.info-text {
+  background-color: #FFD100;
+  /* Jaune */
+}
+
+/**
+ * Fond jaune vif pour les infos et champs optionnels
+ */
+.field-info,
+.field-optional {
+  background-color: yellow;
+}
+
+/**
+ * Style pour les alertes (messages de succès et d'erreur)
+ * Bordures épaisses, ombres et style néo-brutaliste
+ */
+.error-alert,
+.success-alert {
+  padding: 15px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  border: 3px solid;
+  /* Épaisseur de bordure définie, couleur spécifiée dans chaque type */
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+/**
+ * Style spécifique pour les alertes d'erreur
+ * Fond rose clair, bordure rouge et rotation négative
+ */
+.error-alert {
+  background-color: #FFF0F0;
+  /* Rose très pâle */
+  border-color: #FF2266;
+  /* Rose vif */
+  color: #FF2266;
+  transform: rotate(-0.5deg);
+  /* Rotation négative */
+}
+
+/**
+ * Style spécifique pour les alertes de succès
+ * Fond vert clair, bordure verte et rotation positive
+ */
+.success-alert {
+  background-color: #E6FFF2;
+  /* Vert très pâle */
+  border-color: #00E676;
+  /* Vert vif */
+  color: #008F46;
+  /* Vert foncé pour le texte */
+  transform: rotate(0.5deg);
+  /* Rotation positive */
+}
+
+/**
+ * Style pour le bouton principal (connexion/inscription)
+ * Design néo-brutaliste avec ombre prononcée et transition fluide
+ */
+.auth-button {
+  width: 100%;
+  background-color: #00E676;
+  /* Vert vif */
+  color: #FFFFFF;
+  border: 3px solid black;
+  padding: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.8);
+  /* Ombre prononcée */
+  transition: all 0.2s;
+  /* Transition fluide */
+  margin-top: 10px;
+  position: relative;
+}
+
+/**
+ * Style au survol du bouton
+ * Change de couleur, s'élève et augmente l'ombre
+ */
+.auth-button:hover {
+  background-color: #00B25C;
+  /* Vert plus foncé */
+  transform: translateY(-3px);
+  /* Élévation */
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.8);
+  /* Ombre plus décalée */
+}
+
+/**
+ * Style au clic du bouton
+ * Effet d'enfoncement avec suppression de l'ombre
+ */
+.auth-button:active {
+  transform: translateY(3px);
+  /* S'enfonce */
+  box-shadow: 0px 0px 0 rgba(0, 0, 0, 0.8);
+  /* Sans ombre */
+}
+
+/**
+ * Style pour le bouton désactivé
+ * Fond gris et curseur indiquant non-disponible
+ */
+.auth-button:disabled {
+  background-color: #6c757d;
+  /* Gris */
+  cursor: not-allowed;
+  /* Curseur d'indisponibilité */
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  /* Ombre réduite */
+}
+
+/**
+ * Style pour l'indicateur de chargement (spinner)
+ * Animation de rotation continue
+ */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  /* Bordure semi-transparente */
+  border-radius: 50%;
+  /* Forme circulaire */
+  border-top-color: #fff;
+  /* Partie supérieure visible */
+  animation: spin 1s linear infinite;
+  /* Rotation continue */
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/**
+ * Animation de rotation pour le spinner
+ * Tourne à 360 degrés en continu
+ */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/**
+ * Animation de secousse pour les erreurs
+ * Mouvement latéral rapide pour attirer l'attention
+ */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px);
+    /* Gauche */
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px);
+    /* Droite */
+  }
+}
+
+/**
+ * Styles pour l'adaptation sur les appareils mobiles
+ * Simplifie certains effets pour une meilleure expérience
+ */
+@media (max-width: 768px) {
+
+  .auth-card,
+  .auth-tabs button,
+  .auth-header h1 {
+    transform: none;
+    /* Supprime les rotations */
+  }
+
+  /**
+   * Adaptation du titre pour les petits écrans
+   * Taille réduite et espacements ajustés
+   */
+  .auth-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    /* Espacement réduit */
+  }
+
+  /**
+   * Supprime les rotations du mot "est" sur mobile
+   */
+  .auth-header h1 .title-est {
+    transform: translateY(0) rotate(0);
+  }
+
+  /**
+   * Ajuste la taille et la rotation du point d'interrogation
+   */
+  .auth-header h1 .title-mark {
+    font-size: 2.8rem;
+    transform: rotate(5deg);
+  }
+
+  /**
+   * Maintient l'animation sur les onglets actifs
+   * Mais réduit l'élévation
+   */
+  .auth-tabs button.active {
+    transform: translateY(-3px);
+    animation: tabPulse 2s infinite;
+  }
+
+  /**
+   * Assure le bon fonctionnement de l'animation pulse en mode responsive
+   * Ajuste les paramètres pour une meilleure visibilité sur petits écrans
+   */
+  .form-group input:focus,
+  .form-group select:focus {
+    animation: pulse 1.5s infinite;
+    transform: translateY(-2px);
+    /* Élévation réduite */
+    box-shadow: 5px 5px 0 rgba(0, 102, 255, 0.5);
+    border-color: #0066FF;
+  }
+
+  /**
+   * Réorganise les textes d'information en mode mobile
+   * Les affiche en bloc plutôt qu'en ligne
+   */
+  .info-text,
+  .field-info,
+  .field-optional {
+    display: block;
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
+  /**
+   * Masque les éléments décoratifs en mode responsive
+   * Simplifie l'interface pour les petits écrans
+   */
+  .auth-card::before,
+  .auth-card::after,
+  .auth-info-box::before,
+  .auth-info-box::after,
+  .auth-decoration {
+    display: none;
+  }
+
+  /**
+   * Supprime les rotations en mode responsive
+   * Améliore la lisibilité sur mobile
+   */
+  .auth-info-box,
+  .auth-info-box p,
+  .game-title,
+  .error-alert,
+  .success-alert {
+    transform: none;
+  }
+
+  /**
+   * Ajuste les marges du conteneur pour les petits écrans
+   */
+  .auth-container {
+    margin: 20px auto;
+  }
+
+  /**
+   * Réduit l'espacement de la boîte d'information
+   */
+  .auth-info-box {
+    margin-top: 20px;
+  }
+
+  /**
+   * Adaptation du titre du jeu pour le mode responsive
+   * Taille et espacement des lettres réduits
+   */
+  .game-title {
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+  }
+
+  /**
+   * Supprime les rotations du mot "est" sur mobile
+   */
+  .auth-info-box .title-est {
+    transform: translateY(0) rotate(0);
+  }
+
+  /**
+   * Ajuste la taille et la rotation du point d'interrogation
+   */
+  .auth-info-box .title-mark {
+    font-size: 1.9rem;
+    transform: rotate(5deg);
+  }
+}
+
+/**
+ * Boîte d'information du jeu en bas de la page
+ * Fond bleu, bordure noire et animation d'entrée latérale
+ */
+.auth-info-box {
+  margin-top: 30px;
+  padding: 25px;
+  background-color: #0066FF;
+  /* Fond bleu */
+  border: 3px solid black;
+  color: #FFFFFF;
+  position: relative;
+  box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.8);
+  transform: rotate(0.5deg);
+  /* Légère rotation */
+  animation: slideIn 0.6s ease-out 0.6s both;
+  /* Animation d'entrée avec délai */
+}
+
+/**
+ * Animation d'entrée latérale pour la boîte d'information
+ * Glisse depuis la gauche avec effet de dépassement
+ */
+@keyframes slideIn {
+  0% {
+    transform: translateX(-100%) rotate(0.5deg);
+    /* Commence hors écran à gauche */
+    opacity: 0;
+  }
+
+  70% {
+    transform: translateX(5%) rotate(0.5deg);
+    /* Dépasse légèrement */
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0) rotate(0.5deg);
+    /* Position finale */
+  }
+}
+
+/**
+ * Éléments décoratifs autour de la boîte d'information
+ * Formes colorées positionnées autour de la boîte
+ */
+.auth-info-box::before,
+.auth-info-box::after {
+  content: '';
+  position: absolute;
+  border: 3px solid black;
+  z-index: -1;
+}
+
+/**
+ * Carré jaune en haut à gauche
+ * Effet décoratif style néo-brutaliste
+ */
+.auth-info-box::before {
+  content: '';
+  width: 40px;
+  height: 40px;
+  background-color: #FFD100;
+  /* Jaune */
+  top: -15px;
+  left: 40px;
+  transform: rotate(15deg);
+}
+
+/**
+ * Petit carré rose en bas à droite
+ * Complète l'effet décoratif
+ */
+.auth-info-box::after {
+  content: '';
+  width: 25px;
+  height: 25px;
+  background-color: #FF2266;
+  /* Rose */
+  bottom: -10px;
+  right: 50px;
+  transform: rotate(-10deg);
+}
+
+/**
+ * Titre "Qui est-ce ?" dans la boîte d'information
+ * Style identique au titre principal pour la cohérence
+ */
+.game-title {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transform: rotate(-1deg);
+  display: inline-block;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+/**
+ * Parties du titre "Qui" et "-ce" dans la boîte d'information
+ * Style blanc pour contraster avec le fond bleu
+ */
+.auth-info-box .title-part {
+  display: inline-block;
+  position: relative;
+  color: white;
+  transform: translateY(-2px);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+/**
+ * Partie "est" dans la boîte d'information
+ * Stylisée en jaune avec rotation
+ */
+.auth-info-box .title-est {
+  display: inline-block;
+  position: relative;
+  color: #FFD100;
+  /* Jaune vif */
+  text-shadow: 3px 3px 0 #000;
+  transform: translateY(2px) rotate(-2deg);
+}
+
+/**
+ * Point d'interrogation dans la boîte d'information
+ * Stylisé en vert avec taille et rotation différentes
+ */
+.auth-info-box .title-mark {
+  display: inline-block;
+  position: relative;
+  color: #00E676;
+  /* Vert vif */
+  font-size: 2.3rem;
+  transform: translateY(0) rotate(8deg);
+  text-shadow: 3px 3px 0 #000;
+  margin-left: 2px;
+}
+
+/**
+ * Point vert décoratif après le titre de la boîte
+ * Petit cercle pour accentuer le style BD
+ */
+.auth-info-box .game-title::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #00E676;
+  border-radius: 50%;
+  border: 2px solid black;
+  top: 5px;
+  right: -15px;
+}
+
+/**
+ * Paragraphe descriptif du jeu
+ * Style avec légère rotation et effets de transparence
+ */
+.auth-info-box p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  background-color: rgba(255, 255, 255, 0.15);
+  /* Fond blanc semi-transparent */
+  padding: 15px;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+  transform: rotate(-0.5deg);
+  /* Légère rotation opposée à la boîte */
+}
+
+/**
+ * Styles pour les surlignages de mots dans la description
+ * Permet de mettre en évidence certains termes
+ */
+
+/**
+ * Surlignage standard (jaune)
+ */
+.auth-info-box p .highlight {
+  color: #111111;
+  font-weight: bold;
+  background-color: #FFD100;
+  /* Jaune */
+  padding: 2px 5px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/**
+ * Surlignage bleu
+ */
+.auth-info-box p .highlight-blue {
+  color: white;
+  font-weight: bold;
+  background-color: #0066FF;
+  /* Bleu */
+  padding: 2px 5px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/**
+ * Surlignage jaune
+ */
+.auth-info-box p .highlight-yellow {
+  color: #111111;
+  font-weight: bold;
+  background-color: #FFD100;
+  /* Jaune */
+  padding: 2px 5px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/**
+ * Surlignage vert
+ */
+.auth-info-box p .highlight-green {
+  color: white;
+  font-weight: bold;
+  background-color: #00E676;
+  /* Vert */
+  padding: 2px 5px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/**
+ * Élément décoratif en bas à droite
+ * Carré rayé avec animation de rotation
+ */
+.auth-decoration {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 3px solid black;
+  bottom: -20px;
+  right: -20px;
+  background-image:
+    /* Rayures diagonales jaunes */
+    linear-gradient(45deg, #FFD100 25%, transparent 25%, transparent 50%, #FFD100 50%, #FFD100 75%, transparent 75%, transparent),
+    /* Motif supplémentaire avec SVG */
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000' fill-opacity='0.2' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 10px 10px, 20px 20px;
+  z-index: -1;
+  transform: rotate(-5deg);
+  animation: spin 10s linear infinite;
+  /* Rotation lente continue */
+}
+
+/**
+ * Animation de rotation pour l'élément décoratif
+ * Tourne lentement en continu
+ */
+@keyframes spin {
+  from {
+    transform: rotate(-5deg);
+  }
+
+  to {
+    transform: rotate(355deg);
+  }
+}
+
+/**
+ * Conteneur pour le champ de mot de passe avec icône
+ * Organisation flexible pour positionner l'icône
+ */
+.password-input-container {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+/**
+ * Style pour le champ de mot de passe
+ * Assure un espacement pour l'icône et force le curseur texte
+ */
+.password-input-container input {
+  flex: 1;
+  width: 100%;
+  padding-right: 50px;
+  /* Espace pour le bouton */
+  cursor: text !important;
+  /* Force le curseur texte */
+}
+
+/**
+ * Style au focus pour le champ de mot de passe
+ * Assure que l'animation s'applique correctement
+ */
+.password-input-container input:focus {
+  outline: none;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  transform: translateY(-3px);
+  animation: pulse 1.5s infinite;
+  z-index: 2;
+  position: relative;
+  border-color: #0066FF;
+}
+
+/**
+ * Style pour les champs de mot de passe invalides
+ * Animation d'erreur spécifique
+ */
+.password-input-container .invalid-input:focus {
+  border-color: #FF2266 !important;
+  box-shadow: 6px 6px 0 rgba(255, 34, 102, 0.5) !important;
+  animation: pulseError 1.5s infinite !important;
+}
+
+/**
+ * Bouton pour afficher/masquer le mot de passe
+ * Positionnement absolu à droite du champ
+ */
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/**
+ * Supprime le contour au focus du bouton de visibilité
+ */
+.toggle-password:focus {
+  outline: none;
+}
+
+/**
+ * Style commun pour les icônes d'œil (ouvert/fermé)
+ */
+.eye-open,
+.eye-closed {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/**
+ * Icône d'œil ouvert (mot de passe visible)
+ * Utilise un SVG intégré
+ */
+.eye-open {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111111'%3E%3Cpath d='M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z'/%3E%3C/svg%3E");
+}
+
+/**
+ * Icône d'œil fermé (mot de passe masqué)
+ * Utilise un SVG intégré
+ */
+.eye-closed {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111111'%3E%3Cpath d='M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z'/%3E%3C/svg%3E");
+}
+
+.rules-button {
+  margin-top: 20px;
+  padding: 10px 15px;
+  background-color: #FFD100;
+  color: black;
+  border: 3px solid black;
+  border-radius: 0;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.7);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+.rules-button:hover {
+  transform: translateY(-3px) rotate(1deg);
+  box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.8);
+}
+
+.rules-button:active {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+}
+
+.auth-rules-wrapper {
+  margin-top: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Masquer l'icône de visibilité du mot de passe native d'Edge */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+/* Pour la compatibilité avec tous les navigateurs */
+input[type="password"] {
+  -webkit-text-security: disc;
+}

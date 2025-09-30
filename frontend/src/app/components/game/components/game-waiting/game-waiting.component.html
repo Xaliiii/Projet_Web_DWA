@@ -1,0 +1,83 @@
+<div class="container">
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p>Vérification de l'accès à la salle d'attente...</p>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !isSocketConnected && canAccessRoom" class="alert alert-warning">
+    <i class="bi bi-wifi-off me-2"></i>
+    La connexion au serveur est interrompue. Tentative de reconnexion en cours...
+    <button (click)="reconnectWebSocket()" class="btn btn-sm btn-primary ms-2">
+      Reconnecter
+    </button>
+  </div>
+
+  <div *ngIf="!loading && game && canAccessRoom" class="card">
+    <div class="card-header">
+      <h3>Salle d'attente</h3>
+      <p>{{ game.name }}</p>
+      <div class="tags">
+        <span class="tag">Grille: {{ game.gridName }}</span>
+        <span class="tag">{{ game.numRounds }} rounds × {{ game.numTurns }} tours</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div *ngIf="game" class="game-info">
+        <h4>Détails de la partie</h4>
+        <p><strong>Créateur:</strong> {{ game.creatorUsername }}</p>
+        <p><strong>Date de création:</strong> {{ formatDate(game.creationDate) }}</p>
+        <p *ngIf="game.description"><strong>Description:</strong> {{ game.description }}</p>
+      </div>
+      <div class="connected-users">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h4>Joueurs connectés ({{ connectedUsers.length }})</h4>
+          <button class="btn btn-outline-secondary" (click)="updateUsers()">
+            <i class="bi bi-arrow-clockwise me-1"></i> Actualiser
+          </button>
+        </div>
+        <div *ngIf="connectedUsers.length === 0" class="alert alert-info">
+          Aucun joueur connecté pour le moment.
+        </div>
+        <ul class="list-group">
+          <li *ngFor="let user of connectedUsers" class="list-group-item d-flex align-items-center">
+            <i class="bi bi-person-circle me-2"></i>
+            {{ user.username }}
+            <span *ngIf="user.username === currentUser" class="badge bg-success ms-2">Vous</span>
+            <span *ngIf="game && user.username === game.creatorUsername" class="badge bg-primary ms-2">Créateur</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="d-flex justify-content-between">
+        <button class="btn btn-danger" (click)="leaveLobby()">
+          <i class="bi bi-box-arrow-left me-1"></i> Quitter
+        </button>
+        <button *ngIf="isGameCreator()" class="btn btn-success"
+          [disabled]="connectedUsers.length < 2 || !isSocketConnected" (click)="startGame()">
+          <i class="bi bi-play-fill me-1"></i> Démarrer la partie
+        </button>
+      </div>
+      <div *ngIf="!isGameCreator()" class="text-center text-muted mt-3">
+        En attente que le créateur démarre la partie...
+      </div>
+      <div *ngIf="isGameCreator() && connectedUsers.length < 2" class="alert alert-warning mt-3">
+        Au moins 2 joueurs sont nécessaires pour démarrer la partie.
+      </div>
+    </div>
+  </div>
+
+  <app-game-password-dialog 
+    [show]="showPasswordDialog" 
+    [gameId]="gameId ? parseInt(gameId) : null"
+    (onConfirm)="verifyGamePassword($event)"
+    (onCancel)="cancelPasswordVerification()">
+  </app-game-password-dialog>
+</div> 

@@ -1,0 +1,109 @@
+﻿# System files
+.DS_Store
+Thumbs.db
+
+# IDE files
+## IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+## VS Code
+.vscode/
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/tasks.json
+!**/.vscode/launch.json
+!**/.vscode/extensions.json
+**/.history/*
+
+## Editor config
+.editorconfig
+**/.editorconfig
+
+## Eclipse
+.project
+.classpath
+.settings/
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+
+## Other
+.c9/
+*.launch
+*.sublime-workspace
+
+# Log and temporary files
+*.log
+logs/
+*.swp
+*~
+._*
+npm-debug.log
+yarn-error.log
+
+# Frontend (Angular)
+**/node_modules/
+**/.angular/
+**/dist/
+**/tmp/
+**/out-tsc/
+**/bazel-out/
+**/.angular/cache
+**/.sass-cache/
+**/connect.lock
+**/coverage
+**/libpeerconnection.log
+**/testem.log
+**/typings
+
+# Angular environment files
+frontend/src/environments/environment.ts
+!frontend/src/environments/environment.example.ts
+
+# Backend (Spring Boot)
+**/target/
+!**/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+HELP.md
+**/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+**/nbproject/private/
+**/nbbuild/
+**/nbdist/
+**/.nb-gradle/
+
+# Configuration files
+**/application.properties
+
+!**/application.properties.example
+
+# Project specific files
+Sujet.pdf
+readme_consignes.md
+SchemaEntiteRelation_DWA_GARCIAMateo_MATTEQuentin_Partie1.jpg
+
+# Passwords and security keys
+*password*.txt
+*password*.conf
+*password*.json
+*password*.env
+**/application-prod.properties
+
+# Local configuration files
+**/*.local
+**/*.local.*
+
+
+# Autoriser explicitement le dossier change-password
+!**/change-password/
+!**/change-password/**
+
+backend/src/main/resources/static/images/*
+!backend/src/main/resources/static/images/
+!backend/src/main/resources/static/images/.keep

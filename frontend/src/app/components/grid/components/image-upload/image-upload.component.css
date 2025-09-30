@@ -1,0 +1,249 @@
+.image-upload-container {
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.9);
+  padding: 15px;
+  background-color: #EFEFEF;
+  margin-bottom: 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+h3 {
+  margin-top: 0;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #333;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 2px solid #000;
+  font-weight: 500;
+  background-color: white;
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #0066FF;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.category-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.category-select-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.new-category-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.new-category-input input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.btn-action,
+.btn-cancel {
+  padding: 8px 12px;
+  border: 2px solid #000;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.btn-action {
+  background-color: #0066FF;
+  color: white;
+}
+
+.btn-cancel {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.btn-action:hover {
+  background-color: #0055DD;
+}
+
+.btn-cancel:hover {
+  background-color: #e0e0e0;
+}
+
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #000;
+  background-color: white;
+  border-radius: 4px;
+}
+
+.file-name {
+  flex: 1;
+  padding: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #555;
+}
+
+.file-input-btn {
+  background-color: #0066FF;
+  color: white;
+  border: 2px solid #000;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  border-radius: 0 2px 2px 0;
+}
+
+.file-input-btn:hover {
+  background-color: #0055DD;
+}
+
+.preview-container {
+  margin: 10px 0;
+  text-align: center;
+  border: 2px solid #000;
+  padding: 10px;
+  background-color: white;
+  border-radius: 4px;
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 150px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+}
+
+.button-group {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-upload {
+  background-color: #00E676;
+  color: black;
+  border: 2px solid #000;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.9);
+  transition: transform 0.1s, box-shadow 0.1s;
+  border-radius: 4px;
+}
+
+.btn-upload:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: none;
+  color: #666;
+}
+
+.btn-upload:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.9);
+}
+
+.btn-upload:active:not(:disabled) {
+  transform: translate(0px, 0px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.9);
+}
+
+.btn-add-category {
+  background-color: #FF9800;
+  color: white;
+  border: 2px solid #000;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+  transition: all 0.2s ease;
+}
+
+.btn-add-category:hover {
+  background-color: #F57C00;
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn-add-category:active {
+  transform: translateY(0);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 768px) {
+  .new-category-input {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .new-category-input button {
+    margin-top: 5px;
+  }
+
+  .file-input-wrapper {
+    flex-direction: column;
+  }
+
+  .file-input-btn {
+    width: 100%;
+    border-radius: 0 0 2px 2px;
+  }
+
+  .category-wrapper {
+    flex-direction: column;
+  }
+
+  .btn-add-category {
+    width: 100%;
+    margin-top: 5px;
+  }
+}

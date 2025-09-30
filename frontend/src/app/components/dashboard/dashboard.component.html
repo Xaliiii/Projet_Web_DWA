@@ -1,0 +1,68 @@
+<div class="dashboard-container">
+  <div class="dashboard-row">
+    <div class="dashboard-main">
+      <div class="card">
+        <div class="card-header">
+          <h4><span class="title-part">Qui</span> <span class="title-est">est</span><span class="title-part">-ce</span>
+            <span class="title-mark">?</span>
+          </h4>
+          <div class="header-actions">
+            <button class="profile-button" [routerLink]="['/profile']">Mon Profil</button>
+            <button class="logout-button" (click)="logout()">Déconnexion</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div *ngIf="loading" class="loading-container">
+            <div class="spinner"></div>
+            <p class="loading-text">Chargement des données...</p>
+          </div>
+
+          <div *ngIf="error" class="error-message">
+            {{ error }}
+          </div>
+
+          <div *ngIf="!loading && !error && currentUser">
+            <h5 class="welcome-title">Bienvenue {{ currentUser.username }} ! 👋</h5>
+
+            <!-- Section pour les boutons d'action du jeu -->
+            <div class="game-actions">
+              <h6 class="game-actions-title">Actions de jeu</h6>
+
+              <div class="game-description">
+                Le jeu "<span class="highlight">Qui est-ce ?</span>" en ligne où tu dois <span
+                  class="highlight-blue">deviner</span> le personnage de ton <span
+                  class="highlight-yellow">adversaire</span> en posant des <span
+                  class="highlight-green">questions</span>.
+              </div>
+
+              <div class="action-buttons">
+                <button class="action-button new-game" routerLink="/game-creation">Nouvelle partie</button>
+                <button class="action-button manage-grids" routerLink="/grid-management">Gestion des grilles</button>
+                <button class="action-button rules" (click)="showRules()">Règles du jeu</button>
+              </div>
+            </div>
+
+            <!-- Section des parties publiques -->
+            <app-items-list [items]="publicGames" [totalCount]="publicGames.length" [loading]="loadingPublicGames"
+              [error]="publicGamesError" [currentId]="''" [title]="'Parties disponibles'" [itemType]="'game'"
+              [searchPlaceholder]="'Rechercher une partie...'" [emptyMessage]="'Aucune partie publique trouvée'"
+              (refreshItems)="refreshPublicGamesManually()">
+            </app-items-list>
+
+            <!-- Section des utilisateurs avec leur statut -->
+            <app-items-list [items]="usersWithStatus.users" [totalCount]="usersWithStatus.totalCount"
+              [onlineCount]="usersWithStatus.onlineCount" [loading]="loadingUsersWithStatus"
+              [error]="usersWithStatusError" [currentId]="currentUser.username || ''" [title]="'Utilisateurs'"
+              [onlineText]="'en ligne'" [itemType]="'user'" [searchPlaceholder]="'Rechercher un utilisateur...'"
+              [emptyMessage]="'Aucun utilisateur trouvé'" (refreshItems)="refreshUsersManually()">
+            </app-items-list>
+
+            <div *ngIf="!loading && !error && !currentUser" class="warning-message">
+              <p>Vous n'êtes pas connecté. <a routerLink="/login">Connectez-vous ici</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

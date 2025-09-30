@@ -1,0 +1,131 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <!-- Erreur -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <!-- Formulaire de changement de mot de passe (affiché conditionnellement) -->
+    <div *ngIf="showChangePasswordForm && isOwnProfile" class="change-password-overlay">
+      <app-change-password [loading]="passwordChangeLoading" [error]="passwordChangeError"
+        (submitChangePassword)="handlePasswordChange($event)" (cancelChangePassword)="handlePasswordChangeCancel()">
+      </app-change-password>
+    </div>
+
+    <!-- En-tête du profil -->
+    <div class="profile-header" *ngIf="!showChangePasswordForm">
+      <h2>
+        <span class="username">{{ username }}</span>
+        <small *ngIf="isOwnProfile">(vous)</small>
+      </h2>
+    </div>
+
+    <!-- Statistiques du joueur -->
+    <div *ngIf="userStats && !showChangePasswordForm" class="stats-section">
+      <h3>Statistiques du joueur</h3>
+
+      <div class="stats-grid stats-grid-2x2">
+        <div class="stat-item">
+          <div class="stat-icon">🎮</div>
+          <div class="stat-label">Parties jouées</div>
+          <div class="stat-value">{{ userStats.gamesPlayed || 0 }}</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-label">Victoires</div>
+          <div class="stat-value">{{ userStats.victories || 0 }}</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">📊</div>
+          <div class="stat-label">Score total</div>
+          <div class="stat-value">{{ userStats.totalScore || 0 }}</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">📈</div>
+          <div class="stat-label">Ratio de victoire</div>
+          <div class="stat-value">
+            {{ userStats.gamesPlayed && userStats.gamesPlayed > 0
+            ? ((userStats.victories || 0) / userStats.gamesPlayed * 100).toFixed(1) + '%'
+            : '0%' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informations personnelles -->
+    <div *ngIf="userStats && !showChangePasswordForm" class="personal-info-section">
+      <h3>Informations personnelles</h3>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-label">Âge</div>
+          <div class="info-value">{{ userStats.age || 'Non spécifié' }}</div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-label">Genre</div>
+          <div class="info-value">{{ userStats.gender || 'Non spécifié' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section d'édition du profil (visible uniquement pour son propre profil) -->
+    <div *ngIf="isOwnProfile && !showChangePasswordForm" class="edit-profile-section">
+      <div *ngIf="!isEditMode" class="profile-actions">
+        <button (click)="toggleEditMode()" class="edit-button">
+          ✏️ Modifier mon profil
+        </button>
+        <button (click)="toggleChangePasswordForm()" class="change-password-button">
+          <span class="password-icon"></span> Changer mon mot de passe
+        </button>
+      </div>
+
+      <form *ngIf="isEditMode" [formGroup]="updateForm" (ngSubmit)="onSubmit()" class="update-form">
+        <h3>MODIFIER MON PROFIL</h3>
+
+        <!-- Âge -->
+        <div class="form-group">
+          <label for="age">📅 Âge</label>
+          <input type="number" id="age" formControlName="age" placeholder="Votre âge" class="auth-input" />
+          <div *ngIf="updateForm.get('age')?.invalid && updateForm.get('age')?.touched" class="error-feedback">
+            <div *ngIf="updateForm.get('age')?.errors?.['min']">
+              L'âge minimum est de 7 ans
+            </div>
+            <div *ngIf="updateForm.get('age')?.errors?.['max']">
+              L'âge maximum est de 120 ans
+            </div>
+          </div>
+        </div>
+
+        <!-- Genre -->
+        <div class="form-group">
+          <label for="gender">👤 Genre</label>
+          <select id="gender" formControlName="gender" class="auth-input">
+            <option value="">Non spécifié</option>
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="form-actions">
+          <button type="button" (click)="toggleEditMode()" class="cancel-button">
+            Annuler
+          </button>
+          <button type="submit" [disabled]="updateForm.invalid || isSubmitting" class="auth-button save-button">
+            {{ isSubmitting ? 'Enregistrement...' : 'Enregistrer' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Retour au tableau de bord -->
+    <div class="nav-buttons" *ngIf="!showChangePasswordForm">
+      <a routerLink="/dashboard" class="back-button">← Retour au tableau de bord</a>
+    </div>
+  </div>
+</div>

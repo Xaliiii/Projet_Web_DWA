@@ -1,0 +1,309 @@
+/* --- FOND ET CONTENEUR PRINCIPAL --- */
+body, .container {
+  background-color: #F7F5EB;
+  min-height: auto;
+  font-family: 'Poppins', 'Arial', sans-serif;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+/* --- EN-TÊTE PRINCIPALE --- */
+.header {
+  background-color: #FF2266;
+  color: #FFFFFF;
+  padding: 1.5rem 1.75rem;
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0px rgba(0,0,0,0.8);
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  border-radius: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+  letter-spacing: 3px;
+}
+
+/* --- CARTE PRINCIPALE --- */
+.card {
+  background-color: #F2F0E6;
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: 5px 5px 0px rgba(0,0,0,0.8);
+  margin-bottom: 0;
+  overflow: visible;
+  transform: none;
+  transition: box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: none;
+  box-shadow: 8px 8px 0px rgba(0,0,0,0.8);
+}
+
+.card-header {
+  background-color: #FF2266;
+  color: #FFFFFF;
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #000;
+  border-radius: 0;
+}
+.card-header h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}
+.card-header p {
+  margin: 0;
+  font-size: 1rem;
+  color: #FFD100;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.card-body {
+  padding: 1.75rem;
+  background-color: #F2F0E6;
+  position: relative;
+}
+
+.card-footer {
+  background: #F2F0E6;
+  border-top: 3px solid #000;
+  padding: 1.25rem 1.75rem;
+  border-radius: 0 0 0 0;
+}
+
+/* --- INFOS PARTIE --- */
+.game-info {
+  background-color: #FFF;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+  padding: 20px 25px;
+  margin-bottom: 25px;
+  border-radius: 0;
+  transform: rotate(-0.5deg);
+}
+.game-info h3 {
+  margin: 0 0 10px 0;
+  color: #111;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.tags {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+.tag {
+  background-color: #00E676;
+  color: #fff;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transform: rotate(-2deg);
+}
+
+/* --- LISTE DES JOUEURS --- */
+.connected-users ul.list-group {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.connected-users li.list-group-item {
+  background: #FFF;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+  margin-bottom: 10px;
+  padding: 12px 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  border-radius: 0;
+  transform: rotate(-0.5deg);
+  transition: all 0.2s;
+}
+.connected-users li.list-group-item:hover {
+  transform: translateY(-5px) rotate(0.5deg);
+  box-shadow: 6px 11px 0px rgba(0,0,0,0.7);
+}
+.connected-users .badge {
+  margin-left: 10px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 0.9em;
+  font-weight: 700;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+}
+.connected-users .bg-success {
+  background-color: #00E676 !important;
+  color: #fff;
+}
+.connected-users .bg-primary {
+  background-color: #0066FF !important;
+  color: #fff;
+}
+
+/* --- BOUTONS --- */
+.btn {
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: 5px 5px 0px rgba(0,0,0,0.7);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-right: 10px;
+  letter-spacing: 1px;
+}
+.btn:last-child { margin-right: 0; }
+.btn-danger {
+  background-color: #FF2266;
+  color: #fff;
+}
+.btn-danger:hover {
+  background-color: #FF5050;
+  transform: rotate(-1deg) translateY(-2px);
+  box-shadow: 7px 7px 0px rgba(0,0,0,0.8);
+}
+.btn-success {
+  background-color: #00E676;
+  color: #fff;
+}
+.btn-success:hover {
+  background-color: #00C853;
+  transform: rotate(1deg) translateY(-2px);
+  box-shadow: 7px 7px 0px rgba(0,0,0,0.8);
+}
+.btn-outline-secondary {
+  background-color: #FFD100;
+  color: #111;
+  border: 3px solid #000;
+}
+.btn-outline-secondary:hover {
+  background-color: #FFFBEB;
+  color: #111;
+  box-shadow: 7px 7px 0px rgba(0,0,0,0.8);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #BBBBBB;
+  color: #fff;
+  border: 3px solid #000;
+}
+
+/* --- ALERTES ET MESSAGES --- */
+.alert {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+  font-weight: 700;
+  border-radius: 0;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+.alert-danger {
+  background-color: #FFF0F0;
+  color: #FF2266;
+}
+.alert-warning {
+  background-color: #FFFBEB;
+  color: #E6A700;
+}
+.alert-info {
+  background-color: #E3F2FD;
+  color: #0066FF;
+}
+
+/* --- STATUT DE CONNEXION --- */
+.connection-status {
+  color: #00E676;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 10px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+/* --- LOADING --- */
+.text-center {
+  text-align: center;
+}
+.spinner-border {
+  display: inline-block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0.35rem solid rgba(0,0,0,0.2);
+  border-right-color: #FF2266;
+  border-radius: 50%;
+  animation: spinner 0.75s linear infinite;
+}
+@keyframes spinner {
+  to { transform: rotate(360deg); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px 2px 20px 2px;
+  }
+  .card, .game-info {
+    padding: 0.5rem;
+  }
+  .card-header, .card-footer {
+    padding: 1rem 0.5rem;
+  }
+  .card-body {
+    padding: 1rem 0.5rem;
+  }
+  .connected-users li.list-group-item {
+    font-size: 1rem;
+    padding: 10px 8px;
+  }
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+    margin-right: 0;
+  }
+  .btn:last-child { margin-bottom: 0; }
+  .tags {
+    flex-direction: column;
+    gap: 7px;
+  }
+} 

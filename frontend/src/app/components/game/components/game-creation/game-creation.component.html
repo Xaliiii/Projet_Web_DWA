@@ -1,0 +1,157 @@
+<div class="game-creation-container">
+  <div class="dashboard-row">
+    <div class="dashboard-main">
+      <div class="card">
+        <div class="card-header">
+          <h2>Création d'une nouvelle partie</h2>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="gameForm" (ngSubmit)="createGame()">
+            <!-- Message d'erreur -->
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              {{ errorMessage }}
+            </div>
+
+            <!-- Nom de la partie -->
+            <div class="form-group">
+              <label for="gameName">Nom de la partie *</label>
+              <input type="text" id="gameName" formControlName="name" class="form-control"
+                [ngClass]="{'is-invalid': gameForm.get('name')?.invalid && gameForm.get('name')?.touched}"
+                placeholder="Entrez un nom pour votre partie">
+              <div *ngIf="gameForm.get('name')?.invalid && gameForm.get('name')?.touched" class="invalid-feedback">
+                <span *ngIf="gameForm.get('name')?.errors?.['required']">Le nom de la partie est requis.</span>
+                <span *ngIf="gameForm.get('name')?.errors?.['minlength']">Le nom doit contenir au moins 3
+                  caractères.</span>
+                <span *ngIf="gameForm.get('name')?.errors?.['maxlength']">Le nom ne peut pas dépasser 50
+                  caractères.</span>
+              </div>
+            </div>
+
+            <!-- Nombre de manches -->
+            <div class="form-group">
+              <label for="gameRounds">Nombre de manches *</label>
+              <input type="number" id="gameRounds" formControlName="rounds" class="form-control"
+                [ngClass]="{'is-invalid': gameForm.get('rounds')?.invalid && gameForm.get('rounds')?.touched}" min="1"
+                max="10">
+              <div *ngIf="gameForm.get('rounds')?.invalid && gameForm.get('rounds')?.touched" class="invalid-feedback">
+                <span *ngIf="gameForm.get('rounds')?.errors?.['required']">Le nombre de manches est requis.</span>
+                <span *ngIf="gameForm.get('rounds')?.errors?.['min']">Le nombre de manches minimum est 1.</span>
+                <span *ngIf="gameForm.get('rounds')?.errors?.['max']">Le nombre de manches maximum est 10.</span>
+              </div>
+            </div>
+
+            <!-- Nombre de tours -->
+            <div class="form-group">
+              <label for="gameTurns">Nombre de tours par manche (par défaut: 10)</label>
+              <input type="number" id="gameTurns" formControlName="turns" class="form-control"
+                [ngClass]="{'is-invalid': gameForm.get('turns')?.invalid && gameForm.get('turns')?.touched}" min="5"
+                max="30">
+              <div *ngIf="gameForm.get('turns')?.invalid && gameForm.get('turns')?.touched" class="invalid-feedback">
+                <span *ngIf="gameForm.get('turns')?.errors?.['required']">Le nombre de tours est requis.</span>
+                <span *ngIf="gameForm.get('turns')?.errors?.['min']">Le nombre de tours minimum est 5.</span>
+                <span *ngIf="gameForm.get('turns')?.errors?.['max']">Le nombre de tours maximum est 30.</span>
+              </div>
+            </div>
+
+            <!-- Sélection de grille -->
+            <div class="form-group">
+              <label>Sélection de la grille de jeu</label>
+
+              <div class="grid-selection-container">
+                <!-- Carte de sélection de grille plutôt que select -->
+                <div class="grid-selection-cards">
+                  <div *ngFor="let grid of availableGrids" class="grid-card"
+                    [class.selected]="gameForm.get('gridId')?.value === grid.id" [class.immutable]="grid.isImmutable"
+                    [class.custom]="grid.isCustom" [class.default]="!grid.isCustom"
+                    (click)="gameForm.get('gridId')?.setValue(grid.id)">
+                    <div class="grid-card-header">
+                      <div class="grid-card-title">{{ grid.name }}</div>
+                      <div class="grid-card-badges">
+                        <span class="badge" [class.badge-immutable]="grid.isImmutable"
+                          [class.badge-mutable]="!grid.isImmutable">
+                          {{ grid.isImmutable ? 'Immuable' : 'Modifiable' }}
+                        </span>
+                        <span class="badge" [class.badge-custom]="grid.isCustom" [class.badge-default]="!grid.isCustom">
+                          {{ grid.isCustom ? 'Personnalisée' : 'Prédéfinie' }}
+                        </span>
+                      </div>
+                    </div>
+                    <div class="grid-card-description">{{ grid.description }}</div>
+                    <div class="grid-card-footer">
+                      <span class="grid-card-size">{{ grid.numElements || grid.images?.length || 24 }}
+                        personnages</span>
+                      <span class="grid-card-type">{{ getGridCategoryName(grid.category) }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Boutons d'action pour les grilles -->
+                <div class="grid-actions">
+                  <button type="button" class="btn grid-create-btn compact" (click)="openGridManager()">
+                    Gérer les grilles
+                  </button>
+                  <button *ngIf="selectedGrid && !selectedGrid.isImmutable" type="button" class="btn grid-manage-btn"
+                    (click)="editGrid(selectedGrid)">
+                    Modifier la grille sélectionnée
+                  </button>
+                </div>
+
+                <div class="grid-help-text">
+                  <p>Sélectionnez une grille existante pour votre partie. Vous pouvez aussi créer, modifier ou gérer vos
+                    grilles personnalisées via le gestionnaire de grilles.</p>
+                </div>
+              </div>
+
+              <div *ngIf="gameForm.get('gridId')?.invalid && gameForm.get('gridId')?.touched" class="invalid-feedback">
+                <span>Veuillez sélectionner une grille de jeu.</span>
+              </div>
+            </div>
+
+            <!-- Partie privée -->
+            <div class="form-group">
+              <div class="private-game-check">
+                <input type="checkbox" id="isPrivate" formControlName="isPrivate" class="form-check-input">
+                <div class="private-game-content">
+                  <label class="form-check-label">PARTIE PRIVÉE</label>
+                  <span class="private-game-text">Une partie privée n'est accessible que sur invitation.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" *ngIf="gameForm.get('isPrivate')?.value">
+              <div class="private-game-check">
+                <div class="private-game-content">
+                  <label class="form-check-label">MOT DE PASSE</label>
+                  <input type="password" formControlName="gamePassword" class="form-control"
+                    placeholder="Mot de passe de la partie">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="private-game-check">
+                <input type="checkbox" id="allowSpectators" formControlName="allowSpectators" class="form-check-input">
+                <div class="private-game-content">
+                  <label class="form-check-label">AUTORISER LES SPECTATEURS</label>
+                  <span class="private-game-text">Les spectateurs peuvent regarder la partie sans y participer.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" (click)="goBack()">
+                Retour au tableau de bord
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="gameForm.invalid || isSubmitting">
+                <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm" role="status"
+                  aria-hidden="true"></span>
+                Créer une partie
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

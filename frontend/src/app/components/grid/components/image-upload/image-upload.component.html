@@ -1,0 +1,49 @@
+<div class="image-upload-container">
+  <h3>AJOUTER UNE IMAGE PERSONNALISÉE</h3>
+
+  <div class="upload-form">
+    <div class="form-group">
+      <label for="imageName">Nom de l'image</label>
+      <input type="text" id="imageName" [(ngModel)]="imageName" placeholder="Entrez un nom pour l'image">
+    </div>
+
+    <div class="form-group">
+      <label for="imageCategory">Catégorie</label>
+      <div class="category-wrapper">
+        <div class="category-select-wrapper">
+          <select id="imageCategory" [(ngModel)]="imageCategory">
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="newCategoryInput">Nouvelle catégorie</label>
+      <div class="new-category-input">
+        <input type="text" id="newCategoryInput" [(ngModel)]="newCategory" placeholder="Entrez le nom de la catégorie">
+        <button class="btn-action" [disabled]="loading" (click)="addCategory()">Ajouter</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="imageFile">Fichier image</label>
+      <div class="file-input-wrapper">
+        <span class="file-name">{{ selectedFile?.name || 'Aucun fichier choisi' }}</span>
+        <button class="file-input-btn" (click)="triggerFileInput()">CHOISIR UN FICHIER</button>
+        <input type="file" id="imageFile" accept="image/png,image/jpeg,image/jpg" (change)="onFileSelected($event)"
+          #fileInput style="display: none;">
+      </div>
+    </div>
+
+    <div class="preview-container" *ngIf="previewUrl">
+      <img [src]="previewUrl" alt="Aperçu de l'image" class="image-preview">
+    </div>
+
+    <div class="button-group">
+      <button [disabled]="!isFormValid()" (click)="uploadImage()" class="btn-upload">
+        TÉLÉCHARGER L'IMAGE
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<!-- Conteneur principal de la grille -->
+<div class="game-grid-container">
+  <div *ngIf="grid">
+    <h2 class="grid-title">{{ grid.name }}</h2>
+    <p class="grid-description">{{ grid.description }}</p>
+
+    <!-- Grille de jeu -->
+    <div *ngIf="grid.images" class="game-grid">
+      <div
+        *ngFor="let image of grid.images"
+        class="grid-item"
+        [ngClass]="{
+          'selected': image.selected,
+          'guessed': isImageGuessed(image),
+          'guessing-mode': isGuessingMode
+        }"
+        (click)="onImageClick(image)"
+        [attr.data-id]="image.id"
+      >
+        <div class="image-container">
+          <img
+            [src]="image.imageUrl || image.path"
+            [alt]="image.name"
+            (error)="handleImageError($event)"
+          />
+          <div class="image-name">{{ image.name }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message si pas de grille -->
+  <div *ngIf="!grid || !grid.images" class="loading-grid">
+    Chargement de la grille...
+  </div>
+</div>

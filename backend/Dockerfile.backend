@@ -1,0 +1,55 @@
+# Étape 1 : Build
+FROM maven:3.9.4-eclipse-temurin-17 AS build
+WORKDIR /app
+
+# Copier d'abord les fichiers de dépendances pour utiliser le cache Docker
+COPY pom.xml .
+COPY .mvn .mvn
+COPY mvnw .
+COPY mvnw.cmd .
+
+# Corriger les permissions et les fins de ligne
+RUN chmod +x mvnw
+RUN apt-get update && apt-get install -y dos2unix && dos2unix mvnw
+RUN [ ! -f .mvn/maven.config ] || rm .mvn/maven.config
+
+# Télécharger les dépendances - utiliser mvn au lieu de mvnw pour éviter les problèmes de permissions
+RUN mvn dependency:go-offline
+
+# Copier le reste du code source
+COPY src ./src
+
+# Compiler l'application avec le profil prod
+RUN mvn clean package -DskipTests
+
+
+# Étape 2 : Run
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+
+# Créer les répertoires nécessaires pour les images
+RUN mkdir -p /data/uploads/default /data/uploads/default-images /data/uploads/personnalisees
+
+# Copier les images par défaut depuis l'étape de build (avec gestion d'erreur)
+COPY --from=build /app/src/main/resources/default-images /data/uploads/default-images
+
+# Tenter de copier les images par défaut si elles existent
+# Note: || true permet d'ignorer l'erreur si le répertoire n'existe pas
+RUN mkdir -p /data/uploads/default/sport /data/uploads/default/esport /data/uploads/default/nintendo
+
+ENV SERVER_PORT=8083 \
+    UPLOAD_DIR=/data/uploads \
+    SPRING_PROFILES_ACTIVE=prod
+
+# S'assurer que les répertoires pour les uploads ont les bonnes permissions
+RUN chmod -R 777 /data/uploads
+VOLUME /data/uploads
+
+EXPOSE 8083
+
+# Utiliser un utilisateur non-root pour plus de sécurité
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring:spring
+
+ENTRYPOINT ["java", "-jar", "app.jar", "--spring.profiles.active=prod"]

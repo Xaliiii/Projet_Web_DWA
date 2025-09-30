@@ -1,0 +1,28 @@
+<div class="container-fluid game-container">
+  <div class="row">
+    <div class="col-12">
+      <!-- Barre de navigation -->
+      <div class="game-navigation" *ngIf="showNavigation">
+        <div class="nav-wrapper">
+          <div class="nav-left">
+            <button class="btn-back" (click)="goToDashboard()">
+              <i class="fas fa-home"></i> Dashboard
+            </button>
+          </div>
+          <div class="nav-title">
+            <h1>Créer une partie</h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteneur principal qui n'affecte pas le style des sous-composants -->
+      <div class="game-content-wrapper">
+        <!-- Écran de création de partie -->
+        <div class="creation-screen">
+          <app-game-creation (gameCreated)="onGameCreated($event)">
+          </app-game-creation>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
